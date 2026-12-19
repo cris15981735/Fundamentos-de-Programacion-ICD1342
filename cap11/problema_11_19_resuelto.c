@@ -29,35 +29,155 @@
  *           debe buscar en el fichero para ser reemplazados posteriormente. Cada estructura posee un campo para guardar el patrón, de
  *           tipo cadena, y su longitud para facilitar su comparación.
  *
- * Codificación (Consultar la página web del libro):
- *   PROBLEMAS PROPUESTOS 11.1. Escribir un programa que gestione una agenda de direccio- 11.3. A
- *   menudo, en el tratamiento de bases de datos es nece-
- *         nes. Los datos de la agenda se almacenan en memoria en             sario unir los datos de dos bases distintas cuyos regis-
- *         un array de estructuras, cada una de las cuales tiene los          tros tienen la misma estructura. Para estudiar los
- *         siguientes campos:                                                 aspectos involucrados en tal operación de mezcla de
- *                                                                            bases de datos, suponga que tiene dos arrays del tipo
- *           nombre                                                           descrito en el ejercicio propuesto 1 y codifique el pro-
- *           dirección                                                        grama en C que los una en uno solo, eliminando los
- *           teléfono fijo                                                    duplicados que puedan existir entre los dos.
- *           teléfono móvil
- *           dirección de correo electrónico                            11.4. Diseñe una estructura de registro para una base de
- *                                                                            empleados que contenga campos que codifiquen el esta-
- *           El programa debe permitir añadir una nueva entrada a la          do civil del empleado, el sexo y el tipo de contrato utili-
- *           agenda, borrar una entrada, buscar por nombre y elimi-           zando la menor cantidad de memoria posible, es decir,
- *           nar una entrada determinada por el nombre.                       utilizando campos de bits.
- *
- *   11.2. Escribir un programa que permita ordenar el array de 11.5. En la base de datos anterior
- *   cree un campo de tipo enu-
- *         estructuras definido en el programa anterior por el                merado que permita determinar el departamento al que
- *         campo nombre de cada estructura. Utilizar los algorit-             pertenece un empleado, utilizando un nombre simbólico.
- *         mos de ordenación por el método de la burbuja, ordena-
- *         ción por inserción y ordenación por selección.               11.6. Escriba un programa para calcular el número de días que
- *                                                                            hay entre dos fechas; declarar fecha como una estructura.
+ * Codificación (Consultar la página web del libro)
  */
 
-/* TODO: la codificación del libro está en su página web y no se incluye en el PDF (página 189). */
+/*
+ * RECONSTRUIDA: SOLUCIÓN PROPIA, NO ES EL CÓDIGO DEL LIBRO.
+ * El libro remite a su página web para la codificación (página 189). Esta versión se escribió
+ * a partir del enunciado y del análisis del libro.
+ */
 
-int main(void)
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <ctype.h>
+
+/* Códigos de retorno pedidos por el enunciado */
+enum
 {
-    return 0;
+    EXITO,
+    NO_EXISTE,
+    FALTAN_ARG,
+    NO_ABRE,
+    SIN_MEMORIA,
+    ARG_INVALIDO,
+    ERR_LEER,
+    ERR_ESCRIBIR
+};
+
+#define MAXPAT 64 /* bytes máximos de un patrón */
+
+struct patron
+{
+    unsigned char bytes[MAXPAT]; /* secuencia a buscar */
+    size_t longitud; /* número de bytes */
+};
+
+/* convierte un elemento ("12d", "1bh" o un carácter suelto) en un byte; devuelve -1 si no es válido */
+static int elemento(const char *s, size_t n)
+{
+    char tmp[8]; /* copia del elemento */
+    char *fin; /* fin de la conversión */
+    long v; /* valor */
+    if (n == 1)
+        return (unsigned char)s[0];
+    if (n >= sizeof tmp)
+        return -1;
+    memcpy(tmp, s, n);
+    tmp[n] = '\0';
+    if (tolower((unsigned char)tmp[n - 1]) == 'h' && n <= 3) /* hasta dos dígitos hexadecimales */
+    {
+        tmp[n - 1] = '\0';
+        v = strtol(tmp, &fin, 16);
+    }
+    else if (tolower((unsigned char)tmp[n - 1]) == 'd' && n <= 4) /* hasta tres dígitos decimales */
+    {
+        tmp[n - 1] = '\0';
+        v = strtol(tmp, &fin, 10);
+    }
+    else
+        return -1;
+    if (*fin != '\0' || v < 0 || v > 255)
+        return -1;
+    return (int)v;
+}
+
+/* Cada argumento a partir del segundo es un patrón: elementos separados por comas.
+   Ejemplo del libro: "12d" "1bh,[,3,x" -> dos patrones: {12} y {0x1B,'[','3','x'}. */
+static int leerPatron(const char *arg, struct patron *p)
+{
+    const char *ini = arg; /* inicio del elemento actual */
+    p->longitud = 0;
+    while (1)
+    {
+        const char *coma = strchr(ini, ','); /* fin del elemento */
+        size_t n = coma ? (size_t)(coma - ini) : strlen(ini);
+        int b = (n == 0) ? -1 : elemento(ini, n); /* byte del elemento */
+        if (b < 0 || p->longitud >= MAXPAT)
+            return 0;
+        p->bytes[p->longitud++] = (unsigned char)b;
+        if (!coma)
+            return 1;
+        ini = coma + 1;
+    }
+}
+
+int main(int argc, char *argv[])
+{
+    FILE *f; /* fichero */
+    struct patron *pat; /* patrones */
+    int np, i; /* np: número de patrones; i: índice */
+    long tam; /* tamaño del fichero */
+    unsigned char *buf; /* contenido del fichero */
+    size_t k; /* posición en buf */
+
+    if (argc < 3)
+        return FALTAN_ARG;
+    f = fopen(argv[1], "rb");
+    if (f == NULL)
+        return NO_EXISTE;
+    fclose(f);
+    np = argc - 2;
+    pat = malloc(np * sizeof *pat);
+    if (pat == NULL)
+        return SIN_MEMORIA;
+    for (i = 0; i < np; i++)
+        if (!leerPatron(argv[i + 2], &pat[i]))
+        {
+            free(pat);
+            return ARG_INVALIDO;
+        }
+    if ((f = fopen(argv[1], "r+b")) == NULL)
+    {
+        free(pat);
+        return NO_ABRE;
+    }
+    fseek(f, 0L, SEEK_END);
+    tam = ftell(f);
+    rewind(f);
+    buf = malloc(tam > 0 ? (size_t)tam : 1);
+    if (buf == NULL)
+    {
+        fclose(f);
+        free(pat);
+        return SIN_MEMORIA;
+    }
+    if (fread(buf, 1, (size_t)tam, f) != (size_t)tam)
+    {
+        fclose(f);
+        free(buf);
+        free(pat);
+        return ERR_LEER;
+    }
+    /* sustituye por ceros cada aparición de cada patrón; la longitud no cambia */
+    for (i = 0; i < np; i++)
+        for (k = 0; k + pat[i].longitud <= (size_t)tam; k++)
+            if (memcmp(buf + k, pat[i].bytes, pat[i].longitud) == 0)
+            {
+                memset(buf + k, 0, pat[i].longitud);
+                k += pat[i].longitud - 1;
+            }
+    rewind(f);
+    if (fwrite(buf, 1, (size_t)tam, f) != (size_t)tam)
+    {
+        fclose(f);
+        free(buf);
+        free(pat);
+        return ERR_ESCRIBIR;
+    }
+    fclose(f);
+    free(buf);
+    free(pat);
+    return EXITO;
 }

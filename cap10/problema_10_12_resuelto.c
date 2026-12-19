@@ -13,9 +13,48 @@
  *   izquierda y la derecha mediante dos llamadas recursivas.
  */
 
-/* TODO: la codificación del libro está en su página web y no se incluye en el PDF (página 169). */
+/*
+ * RECONSTRUIDA: SOLUCIÓN PROPIA, NO ES EL CÓDIGO DEL LIBRO.
+ * El libro remite a su página web para la codificación (página 169). Esta versión se escribió
+ * a partir del enunciado y del análisis del libro.
+ */
+
+#include <stdio.h>
+
+/* quicksort(): ordena a[primero..ultimo] tomando como pivote el elemento central */
+void quicksort(int a[], int primero, int ultimo)
+{
+    int i = primero, j = ultimo; /* índices que recorren desde los extremos */
+    int pivote = a[(primero + ultimo) / 2]; /* a[centro] */
+    int aux; /* para intercambiar */
+    do
+    {
+        while (a[i] < pivote)
+            i++;
+        while (a[j] > pivote)
+            j--;
+        if (i <= j)
+        {
+            aux = a[i];
+            a[i] = a[j];
+            a[j] = aux;
+            i++;
+            j--;
+        }
+    } while (i <= j);
+    if (primero < j) /* ordena la sublista izquierda */
+        quicksort(a, primero, j);
+    if (i < ultimo) /* ordena la sublista derecha */
+        quicksort(a, i, ultimo);
+}
 
 int main(void)
 {
+    int a[] = {25, 8, 41, 3, 17, 8, 60, 1, 33}; /* datos de prueba */
+    int n = 9, k; /* n: cantidad; k: índice */
+    quicksort(a, 0, n - 1);
+    for (k = 0; k < n; k++)
+        printf("%d ", a[k]);
+    printf("\n");
     return 0;
 }
