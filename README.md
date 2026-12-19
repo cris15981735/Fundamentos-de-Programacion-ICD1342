@@ -6,7 +6,7 @@ Problemas resueltos y propuestos de **C: Algoritmos, programación y estructuras
 
 - **Edición:** 1.ª edición en español, McGraw-Hill/Interamericana de España, 2005.
 - **ISBN:** 84-481-4514-3.
-- **Alcance:** capítulos 3 a 20 (los capítulos 1 y 2 no se incluyen). Sin ejemplos ni teoría. Índice completo en [indice.md](indice.md).
+- **Alcance:** capítulos 3 a 20 (los capítulos 1 y 2 no se incluyen). Sin ejemplos ni teoría. Índice completo en [indice.md](indice.md); resumen de resultados en [informe_final.md](informe_final.md).
 
 ## Convención de nombres
 
@@ -83,7 +83,8 @@ Para compilar todo: `for f in cap*/*.c; do gcc -std=c11 -Wall -Wextra -pedantic 
 
 ## Enunciados reescritos
 
-Ninguno por ahora.
+- [7.18](cap07/problema_07_18_resuelto.c): fórmulas extraídas desordenadas del PDF; reescritas en notación lineal sin cambiar datos.
+- [8.10](cap08/problema_08_10_resuelto.c): fórmula extraída desordenada; reescrita en notación lineal.
 
 ## Decisiones
 
