@@ -44,8 +44,8 @@ Se marca [x] cuando el archivo está terminado, compila y está subido.
 - [x] cap13/problema_13_14_resuelto.c
 - [x] cap14/problema_14_20_resuelto.c
 - [x] cap15/problema_15_15_resuelto.c
-- [ ] cap16/problema_16_05_resuelto.c
-- [ ] cap16/problema_16_10_resuelto.c
+- [x] cap16/problema_16_05_resuelto.c
+- [x] cap16/problema_16_10_resuelto.c
 
 ## Otros
 - [x] cap16/problema_16_15_resuelto.c y cap16/problema_16_16_resuelto.c (tipos de 16.14)
