@@ -25,9 +25,79 @@
 #include <stdlib.h>
 #include <string.h>
 
-/* TODO: la codificación del libro está en su página web y no se incluye en el PDF (página 320). */
+/*
+ * RECONSTRUIDA: SOLUCIÓN PROPIA, NO ES EL CÓDIGO DEL LIBRO.
+ * El libro remite a su página web para la codificación (página 320). Esta versión se escribió
+ * a partir del enunciado y del análisis del libro.
+ */
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+#define MX 100 /* los números se generan entre 0 y MX-1 */
+
+typedef int Item;
+typedef struct Registro
+{
+    Item el; /* dato */
+    struct Registro *sig; /* siguiente nodo */
+} Nodo;
+
+Nodo *NuevoNodo(Item x)
+{
+    Nodo *a = malloc(sizeof(Nodo)); /* nodo nuevo */
+    if (a == NULL)
+        exit(1);
+    a->el = x;
+    a->sig = NULL;
+    return a;
+}
+
+/* InsertaListaDespues(): inserta x después de *ant (el último nodo) y actualiza ant y, si hace falta, Primero */
+void InsertaListaDespues(Nodo **Primero, Nodo **ant, Item x)
+{
+    Nodo *nuevo = NuevoNodo(x); /* nodo a insertar */
+    if (*ant == NULL) /* lista vacía */
+        *Primero = nuevo;
+    else
+        (*ant)->sig = nuevo;
+    *ant = nuevo;
+}
+
+void EscribeLista(Nodo *p)
+{
+    for (; p != NULL; p = p->sig)
+        printf("%d ", p->el);
+    printf("\n");
+}
+
+/* EscribeListapares(): datos en posiciones pares (se cuenta desde 1: 2.ª, 4.ª, ...) */
+void EscribeListapares(Nodo *p)
+{
+    int pos = 1; /* posición del nodo actual */
+    for (; p != NULL; p = p->sig, pos++)
+        if (pos % 2 == 0)
+            printf("%d ", p->el);
+    printf("\n");
+}
 
 int main(void)
 {
+    Nodo *Primero = NULL, *ant = NULL; /* primero y último de la lista */
+    int k; /* cantidad de números */
+    srand((unsigned)time(NULL));
+    for (k = 0; k < 15; k++)
+        InsertaListaDespues(&Primero, &ant, rand() % MX);
+    printf("Lista completa:     ");
+    EscribeLista(Primero);
+    printf("Posiciones pares:   ");
+    EscribeListapares(Primero);
+    while (Primero != NULL) /* libera la lista */
+    {
+        Nodo *p = Primero; /* nodo a liberar */
+        Primero = Primero->sig;
+        free(p);
+    }
     return 0;
 }

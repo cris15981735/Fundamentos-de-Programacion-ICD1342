@@ -24,18 +24,18 @@ Se marca [x] cuando el archivo está terminado, compila y está subido.
 - [x] cap13/problema_13_12_resuelto.c
 - [x] cap13/problema_13_15_resuelto.c
 - [x] cap15/problema_15_19_resuelto.c
-- [ ] cap16/problema_16_04_resuelto.c
-- [ ] cap16/problema_16_06_resuelto.c
-- [ ] cap16/problema_16_13_resuelto.c
-- [ ] cap16/problema_16_14_resuelto.c
-- [ ] cap17/problema_17_09_resuelto.c
-- [ ] cap17/problema_17_11_resuelto.c
-- [ ] cap18/problema_18_07_resuelto.c
-- [ ] cap18/problema_18_13_resuelto.c
-- [ ] cap19/problema_19_05_resuelto.c
-- [ ] cap19/problema_19_12_resuelto.c
-- [ ] cap20/problema_20_13_resuelto.c
-- [ ] cap20/problema_20_15_resuelto.c
+- [x] cap16/problema_16_04_resuelto.c
+- [x] cap16/problema_16_06_resuelto.c
+- [x] cap16/problema_16_13_resuelto.c
+- [x] cap16/problema_16_14_resuelto.c
+- [x] cap17/problema_17_09_resuelto.c
+- [x] cap17/problema_17_11_resuelto.c
+- [x] cap18/problema_18_07_resuelto.c
+- [x] cap18/problema_18_13_resuelto.c
+- [x] cap19/problema_19_05_resuelto.c
+- [x] cap19/problema_19_12_resuelto.c
+- [x] cap20/problema_20_13_resuelto.c
+- [x] cap20/problema_20_15_resuelto.c
 
 ## Código del libro que no funciona (versión corregida)
 - [ ] cap12/problema_12_14_resuelto.c
