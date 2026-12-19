@@ -40,10 +40,10 @@ Se marca [x] cuando el archivo está terminado, compila y está subido.
 ## Código del libro que no funciona (versión corregida)
 - [x] cap12/problema_12_14_resuelto.c
 - [x] cap12/problema_12_16_resuelto.c
-- [ ] cap13/problema_13_11_resuelto.c
-- [ ] cap13/problema_13_14_resuelto.c
-- [ ] cap14/problema_14_20_resuelto.c
-- [ ] cap15/problema_15_15_resuelto.c
+- [x] cap13/problema_13_11_resuelto.c
+- [x] cap13/problema_13_14_resuelto.c
+- [x] cap14/problema_14_20_resuelto.c
+- [x] cap15/problema_15_15_resuelto.c
 - [ ] cap16/problema_16_05_resuelto.c
 - [ ] cap16/problema_16_10_resuelto.c
 
