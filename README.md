@@ -57,12 +57,12 @@ Para compilar todo: `for f in cap*/*.c; do gcc -std=c11 -Wall -Wextra -pedantic 
 | 16 | Organización de datos en un archivo | 16 | 10 | [cap16](cap16/) | ✅ subido |
 | 17 | Tipos abstractos de datos TAD/objetos | 11 | 10 | [cap17](cap17/) | ✅ subido |
 | 18 | Listas enlazadas | 23 | 14 | [cap18](cap18/) | ✅ subido |
-| 19 | Pilas y colas | 16 | 10 | cap19 | ⏳ pendiente |
+| 19 | Pilas y colas | 16 | 10 | [cap19](cap19/) | ✅ subido |
 | 20 | Árboles | 18 | 13 | cap20 | ⏳ pendiente |
 
 ## TODO
 
-- Capítulos por subir: 19, 20.
+- Capítulos por subir: 20.
 - Capítulo 3: 1 archivo(s) con `TODO` (buscar `TODO` en [cap03](cap03/)).
 - Capítulo 4: 1 archivo(s) con `TODO` (buscar `TODO` en [cap04](cap04/)).
 - Capítulo 5: 2 archivo(s) con `TODO` (buscar `TODO` en [cap05](cap05/)).
@@ -78,6 +78,7 @@ Para compilar todo: `for f in cap*/*.c; do gcc -std=c11 -Wall -Wextra -pedantic 
 - Capítulo 16: 8 archivo(s) con `TODO` (buscar `TODO` en [cap16](cap16/)).
 - Capítulo 17: 2 archivo(s) con `TODO` (buscar `TODO` en [cap17](cap17/)).
 - Capítulo 18: 2 archivo(s) con `TODO` (buscar `TODO` en [cap18](cap18/)).
+- Capítulo 19: 2 archivo(s) con `TODO` (buscar `TODO` en [cap19](cap19/)).
 - Comentarios por variable: añadidos en el código que se intervino; el resto conserva los comentarios del libro.
 
 ## Enunciados reescritos
