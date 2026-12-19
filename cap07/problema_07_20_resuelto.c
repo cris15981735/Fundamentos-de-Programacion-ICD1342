@@ -28,9 +28,59 @@
  *   posteriormente mediante un bucle, realizar las distintas llamadas a la función clotoide.
  */
 
-/* TODO: la codificación del libro está en su página web y no se incluye en el PDF (página 116). */
+/*
+ * RECONSTRUIDA: SOLUCIÓN PROPIA, NO ES EL CÓDIGO DEL LIBRO.
+ * El libro remite a su página web para la codificación (página 116). Esta versión se escribió
+ * a partir del enunciado y del análisis del libro.
+ */
+
+#include <stdio.h>
+#include <math.h>
+
+/*
+ * Fórmulas usadas (reescritas en notación lineal desde el análisis del libro):
+ *   t0 = A * sqrt(2*theta)
+ *   ti = (-1)^(i-1) * (2i - 1) / (i * (2i + 1)) * theta * t(i-1)
+ *   x = t0 + t2 + t4 + ...      y = t1 + t3 + t5 + ...
+ * La suma se detiene cuando |siguiente término| <= 1e-10.
+ */
+
+/* term(): calcula ti a partir de t(i-1), i y theta */
+double term(double tant, int i, double theta)
+{
+    double signo = (i % 2 == 1) ? 1.0 : -1.0; /* (-1)^(i-1) */
+    return signo * (2.0 * i - 1) / (i * (2.0 * i + 1)) * theta * tant;
+}
+
+/* clotoide(): devuelve en *x e *y los valores para a y theta */
+void clotoide(double a, double theta, double *x, double *y)
+{
+    double t = a * sqrt(2 * theta); /* término actual (t0) */
+    int i = 0;                      /* índice del término */
+    *x = 0;
+    *y = 0;
+    while (fabs(t) > 1e-10)
+    {
+        if (i % 2 == 0) /* términos pares van a x, impares a y */
+            *x += t;
+        else
+            *y += t;
+        i++;
+        t = term(t, i, theta);
+    }
+}
 
 int main(void)
 {
+    double pi = acos(-1.0); /* pi con la función arcocoseno, como dice el análisis */
+    double x, y;            /* coordenadas de la clotoide */
+    int k;                  /* theta = k * pi / 20 */
+    printf(" theta          x             y\n");
+    for (k = 0; k <= 20; k++)
+    {
+        double theta = k * pi / 20; /* ángulo actual */
+        clotoide(1.0, theta, &x, &y);
+        printf("%8.5f  %12.8f  %12.8f\n", theta, x, y);
+    }
     return 0;
 }

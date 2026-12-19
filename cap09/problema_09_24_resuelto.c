@@ -23,9 +23,46 @@
  *     • Función escribe. Se encarga de escribir la lista de los 100 números primos en 10 líneas distintas.
  */
 
-/* TODO: la codificación del libro está en su página web y no se incluye en el PDF (página 159). */
+/*
+ * RECONSTRUIDA: SOLUCIÓN PROPIA, NO ES EL CÓDIGO DEL LIBRO.
+ * El libro remite a su página web para la codificación (página 159). Esta versión se escribió
+ * a partir del enunciado y del análisis del libro.
+ */
+
+#include <stdio.h>
+
+#define max 100 /* cantidad de primos a calcular */
+#define TRUE 1
+#define FALSE 0
+
+/* primo(): n es primo si no tiene divisores entre 2 y la raíz cuadrada de n */
+int primo(int n)
+{
+    int d; /* posible divisor */
+    if (n < 2)
+        return FALSE;
+    for (d = 2; d * d <= n; d++)
+        if (n % d == 0)
+            return FALSE;
+    return TRUE;
+}
+
+/* escribe(): 100 primos en 10 líneas */
+void escribe(int t[], int n)
+{
+    int i; /* índice */
+    for (i = 0; i < n; i++)
+        printf("%5d%s", t[i], (i % 10 == 9) ? "\n" : "");
+}
 
 int main(void)
 {
+    int t[max]; /* tabla de primos */
+    int k, n;   /* k: primos encontrados; n: candidato */
+    t[0] = 2;   /* el 2 es el único primo par */
+    for (k = 1, n = 3; k < max; n += 2)
+        if (primo(n))
+            t[k++] = n;
+    escribe(t, max);
     return 0;
 }

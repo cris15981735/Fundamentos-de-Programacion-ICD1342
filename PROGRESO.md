@@ -9,13 +9,13 @@ Se marca [x] cuando el archivo está terminado, compila y está subido.
 - [x] cap06/problema_06_25_resuelto.c
 - [x] cap06/problema_06_29_resuelto.c
 - [x] cap07/problema_07_18_resuelto.c
-- [ ] cap07/problema_07_20_resuelto.c
-- [ ] cap07/problema_07_23_resuelto.c
-- [ ] cap09/problema_09_08_resuelto.c
-- [ ] cap09/problema_09_10_resuelto.c
-- [ ] cap09/problema_09_16_resuelto.c
-- [ ] cap09/problema_09_21_resuelto.c
-- [ ] cap09/problema_09_24_resuelto.c
+- [x] cap07/problema_07_20_resuelto.c
+- [x] cap07/problema_07_23_resuelto.c
+- [x] cap09/problema_09_08_resuelto.c
+- [x] cap09/problema_09_10_resuelto.c
+- [x] cap09/problema_09_16_resuelto.c
+- [x] cap09/problema_09_21_resuelto.c
+- [x] cap09/problema_09_24_resuelto.c
 - [ ] cap10/problema_10_10_resuelto.c
 - [ ] cap10/problema_10_12_resuelto.c
 - [ ] cap11/problema_11_15_resuelto.c

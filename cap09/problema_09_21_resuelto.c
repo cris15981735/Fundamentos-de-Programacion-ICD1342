@@ -34,9 +34,86 @@
  *       ble entera en base octal y base hexadecimal.
  */
 
-/* TODO: la codificación del libro está en su página web y no se incluye en el PDF (página 156). */
+/*
+ * RECONSTRUIDA: SOLUCIÓN PROPIA, NO ES EL CÓDIGO DEL LIBRO.
+ * El libro remite a su página web para la codificación (página 156). Esta versión se escribió
+ * a partir del enunciado y del análisis del libro.
+ */
+
+#include <stdio.h>
+#include <string.h>
+
+#define MAXC 65 /* largo máximo de un número como cadena (64 dígitos binarios + '\0') */
+
+const char bases[] = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"; /* carácter de cada dígito */
+
+/* cambio(): pasa num (base 10) a la cadena cad escrita en la base dada (2..36) */
+void cambio(long num, int base, char cad[])
+{
+    int aux[MAXC]; /* dígitos en orden inverso */
+    int i = 0, j;  /* i: cantidad de dígitos; j: índice de copia */
+    int neg = num < 0; /* 1 si el número es negativo */
+    if (neg)
+        num = -num;
+    do
+    {
+        aux[i++] = (int)(num % base);
+        num /= base;
+    } while (num != 0);
+    j = 0;
+    if (neg)
+        cad[j++] = '-';
+    while (i > 0)
+        cad[j++] = bases[aux[--i]];
+    cad[j] = '\0';
+}
+
+/* valore(): valor numérico de la cadena cad escrita en base (método de Horner) */
+long valore(const char cad[], int base)
+{
+    long v = 0;  /* valor acumulado */
+    int i = 0;   /* índice */
+    int neg = 0; /* signo */
+    if (cad[0] == '-')
+    {
+        neg = 1;
+        i = 1;
+    }
+    for (; cad[i] != '\0'; i++)
+    {
+        const char *p = strchr(bases, (cad[i] >= 'a' && cad[i] <= 'z') ? cad[i] - 'a' + 'A' : cad[i]); /* posición del dígito */
+        if (p == NULL || p - bases >= base)
+            break; /* carácter no válido en esa base: se detiene */
+        v = v * base + (p - bases);
+    }
+    return neg ? -v : v;
+}
+
+/* cambiodoble(): de una cadena en base b1 a otra cadena en base b2 */
+void cambiodoble(const char ent[], int b1, int b2, char sal[])
+{
+    cambio(valore(ent, b1), b2, sal);
+}
 
 int main(void)
 {
+    long n;              /* número en base 10 */
+    int b, b1, b2;       /* bases */
+    char cad[MAXC], sal[MAXC]; /* cadenas de entrada y salida */
+    printf("Número en base 10 y base destino (2-36): ");
+    if (scanf("%ld %d", &n, &b) != 2 || b < 2 || b > 36)
+        return 1;
+    cambio(n, b, cad);
+    printf("%ld en base %d = %s\n", n, b, cad);
+    printf("Octal: %lo  Hexadecimal: %lX\n", (unsigned long)n, (unsigned long)n);
+    printf("Número como cadena y su base: ");
+    if (scanf("%64s %d", cad, &b1) != 2 || b1 < 2 || b1 > 36)
+        return 1;
+    printf("%s en base %d = %ld en base 10\n", cad, b1, valore(cad, b1));
+    printf("Base a la que se convierte: ");
+    if (scanf("%d", &b2) != 1 || b2 < 2 || b2 > 36)
+        return 1;
+    cambiodoble(cad, b1, b2, sal);
+    printf("%s en base %d = %s en base %d\n", cad, b1, sal, b2);
     return 0;
 }
