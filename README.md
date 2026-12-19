@@ -50,7 +50,7 @@ Para compilar todo: `for f in cap*/*.c; do gcc -std=c11 -Wall -Wextra -pedantic 
 | 9 | Arrays (listas y tablas) | 24 | 14 | [cap09](cap09/) | ✅ subido |
 | 10 | Algoritmos de ordenación y búsqueda | 13 | 13 | [cap10](cap10/) | ✅ subido |
 | 11 | Estructuras y uniones | 19 | 10 | [cap11](cap11/) | ✅ subido |
-| 12 | Punteros (apuntadores) | 18 | 11 | cap12 | ⏳ pendiente |
+| 12 | Punteros (apuntadores) | 18 | 11 | [cap12](cap12/) | ✅ subido |
 | 13 | Asignación dinámica de memoria | 15 | 5 | cap13 | ⏳ pendiente |
 | 14 | Cadenas | 18 | 11 | cap14 | ⏳ pendiente |
 | 15 | Entrada y salida por archivos | 20 | 10 | cap15 | ⏳ pendiente |
@@ -62,7 +62,7 @@ Para compilar todo: `for f in cap*/*.c; do gcc -std=c11 -Wall -Wextra -pedantic 
 
 ## TODO
 
-- Capítulos por subir: 12, 13, 14, 15, 16, 17, 18, 19, 20.
+- Capítulos por subir: 13, 14, 15, 16, 17, 18, 19, 20.
 - Capítulo 3: 1 archivo(s) con `TODO` (buscar `TODO` en [cap03](cap03/)).
 - Capítulo 4: 1 archivo(s) con `TODO` (buscar `TODO` en [cap04](cap04/)).
 - Capítulo 5: 2 archivo(s) con `TODO` (buscar `TODO` en [cap05](cap05/)).
@@ -71,6 +71,7 @@ Para compilar todo: `for f in cap*/*.c; do gcc -std=c11 -Wall -Wextra -pedantic 
 - Capítulo 9: 5 archivo(s) con `TODO` (buscar `TODO` en [cap09](cap09/)).
 - Capítulo 10: 2 archivo(s) con `TODO` (buscar `TODO` en [cap10](cap10/)).
 - Capítulo 11: 3 archivo(s) con `TODO` (buscar `TODO` en [cap11](cap11/)).
+- Capítulo 12: 2 archivo(s) con `TODO` (buscar `TODO` en [cap12](cap12/)).
 - Comentarios por variable: añadidos en el código que se intervino; el resto conserva los comentarios del libro.
 
 ## Enunciados reescritos
