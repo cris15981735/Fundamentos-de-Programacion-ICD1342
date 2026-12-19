@@ -21,9 +21,70 @@
  *       P(X >= r) = 1 + P(X = r) - P(X <= r)
  *   El programa principal, lee los valores de r, el valor de la media m y llama al menú.
  */
-/* TODO: la codificación del libro está en su página web y no se incluye en el PDF (página 114). */
+/*
+ * RECONSTRUIDA: SOLUCIÓN PROPIA, NO ES EL CÓDIGO DEL LIBRO.
+ * El libro remite a su página web para la codificación (página 114). Esta versión se escribió
+ * a partir del enunciado y del análisis del libro.
+ */
+
+#include <stdio.h>
+#include <math.h>
+
+double poisson(int r, double m);
+double acumulada(int r, double m);
+void menu(int r, double m);
 
 int main(void)
 {
+    int r;    /* número de veces que ocurre el suceso */
+    double m; /* media de la distribución */
+    printf("Introduzca r (>= 0) y la media m (> 0): ");
+    if (scanf("%d %lf", &r, &m) != 2 || r < 0 || m <= 0)
+        return 1;
+    menu(r, m);
     return 0;
+}
+
+/* P(X = r) = m^r / r! * e^(-m) */
+double poisson(int r, double m)
+{
+    double p = exp(-m); /* término para i = 0 */
+    int i;              /* contador */
+    for (i = 1; i <= r; i++)
+        p *= m / i; /* va multiplicando m/i para evitar calcular r! aparte */
+    return p;
+}
+
+/* P(X <= r) = suma de P(X = i) para i = 0..r */
+double acumulada(int r, double m)
+{
+    double s = 0; /* suma acumulada */
+    int i;        /* contador */
+    for (i = 0; i <= r; i++)
+        s += poisson(i, m);
+    return s;
+}
+
+void menu(int r, double m)
+{
+    int op; /* opción elegida */
+    do
+    {
+        printf("\n a) exactamente r veces\n b) a lo sumo r veces\n c) por lo menos r veces\n 0) salir\n");
+        printf("Opción (1=a, 2=b, 3=c, 0=salir): ");
+        if (scanf("%d", &op) != 1)
+            return;
+        switch (op)
+        {
+            case 1:
+                printf("P(X = %d) = %f\n", r, poisson(r, m));
+                break;
+            case 2:
+                printf("P(X <= %d) = %f\n", r, acumulada(r, m));
+                break;
+            case 3: /* P(X >= r) = 1 + P(X = r) - P(X <= r), como indica el análisis */
+                printf("P(X >= %d) = %f\n", r, 1 + poisson(r, m) - acumulada(r, m));
+                break;
+        }
+    } while (op != 0);
 }

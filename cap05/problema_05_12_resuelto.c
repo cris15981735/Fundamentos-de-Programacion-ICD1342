@@ -17,9 +17,41 @@
  *      ción.
  */
 
-/* TODO: la codificación del libro está en su página web y no se incluye en el PDF (página 63). */
+/*
+ * RECONSTRUIDA: SOLUCIÓN PROPIA, NO ES EL CÓDIGO DEL LIBRO.
+ * El libro remite a su página web para la codificación (página 63). Esta versión se escribió
+ * a partir del enunciado y del análisis del libro.
+ */
+
+#include <stdio.h>
+#include <math.h>
 
 int main(void)
 {
+    double a, b, c; /* coeficientes de a*x^2 + b*x + c = 0 */
+    double d;       /* discriminante b^2 - 4ac */
+    printf("Introduzca a, b y c: ");
+    if (scanf("%lf %lf %lf", &a, &b, &c) != 3)
+        return 1;
+    if (a != 0)
+    {
+        d = b * b - 4 * a * c;
+        if (d > 0) /* dos raíces reales distintas */
+            printf("x1 = %g  x2 = %g\n", (-b + sqrt(d)) / (2 * a), (-b - sqrt(d)) / (2 * a));
+        else if (d == 0) /* una raíz real doble */
+            printf("x = %g (raíz doble)\n", -b / (2 * a));
+        else /* dos raíces complejas conjugadas */
+        {
+            double re = -b / (2 * a);           /* parte real */
+            double im = sqrt(-d) / (2 * fabs(a)); /* parte imaginaria */
+            printf("x1 = %g + %gi  x2 = %g - %gi\n", re, im, re, im);
+        }
+    }
+    else if (b != 0) /* ecuación de primer grado */
+        printf("x = %g\n", -c / b);
+    else if (c == 0)
+        printf("Identidad: cualquier x es solución\n");
+    else
+        printf("La ecuación no tiene solución\n");
     return 0;
 }
