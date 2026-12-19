@@ -47,7 +47,7 @@ Para compilar todo: `for f in cap*/*.c; do gcc -std=c11 -Wall -Wextra -pedantic 
 | 6 | Estructuras de control: bucles | 29 | 16 | [cap06](cap06/) | ✅ subido |
 | 7 | Funciones | 23 | 10 | [cap07](cap07/) | ✅ subido |
 | 8 | Recursividad | 14 | 9 | [cap08](cap08/) | ✅ subido |
-| 9 | Arrays (listas y tablas) | 24 | 14 | cap09 | ⏳ pendiente |
+| 9 | Arrays (listas y tablas) | 24 | 14 | [cap09](cap09/) | ✅ subido |
 | 10 | Algoritmos de ordenación y búsqueda | 13 | 13 | cap10 | ⏳ pendiente |
 | 11 | Estructuras y uniones | 19 | 10 | cap11 | ⏳ pendiente |
 | 12 | Punteros (apuntadores) | 18 | 11 | cap12 | ⏳ pendiente |
@@ -62,12 +62,13 @@ Para compilar todo: `for f in cap*/*.c; do gcc -std=c11 -Wall -Wextra -pedantic 
 
 ## TODO
 
-- Capítulos por subir: 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20.
+- Capítulos por subir: 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20.
 - Capítulo 3: 1 archivo(s) con `TODO` (buscar `TODO` en [cap03](cap03/)).
 - Capítulo 4: 1 archivo(s) con `TODO` (buscar `TODO` en [cap04](cap04/)).
 - Capítulo 5: 2 archivo(s) con `TODO` (buscar `TODO` en [cap05](cap05/)).
 - Capítulo 6: 2 archivo(s) con `TODO` (buscar `TODO` en [cap06](cap06/)).
 - Capítulo 7: 3 archivo(s) con `TODO` (buscar `TODO` en [cap07](cap07/)).
+- Capítulo 9: 5 archivo(s) con `TODO` (buscar `TODO` en [cap09](cap09/)).
 - Comentarios por variable: añadidos en el código que se intervino; el resto conserva los comentarios del libro.
 
 ## Enunciados reescritos
