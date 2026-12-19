@@ -23,12 +23,12 @@
 #define Constante "de declaracion de constante."
 int main(void)
 {
-  char Salida[21]="Esto es un ejemplo" ;   /* Salida: cadena a mostrar con puts() */
-  puts(Salida);
-  puts(Constante);
-  puts("Salta dos lineas\n");
-  puts("y tambien un");
-  puts(&Salida[11]);
-  puts("de uso de la funcion puts.");
-  return 0;
+    char Salida[21] = "Esto es un ejemplo"; /* Salida: cadena a mostrar con puts() */
+    puts(Salida);
+    puts(Constante);
+    puts("Salta dos lineas\n");
+    puts("y tambien un");
+    puts(&Salida[11]);
+    puts("de uso de la funcion puts.");
+    return 0;
 }

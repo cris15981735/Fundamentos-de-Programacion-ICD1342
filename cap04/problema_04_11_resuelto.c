@@ -19,18 +19,18 @@
 #include <math.h>
 int main()
 {
-  float a,b,c,p,area;   /* a, b, c: lados; p: semiperímetro; area: fórmula de Herón */
-  puts("Introduce el valor de los tres lados");
-  scanf("%f %f %f",&a, &b, &c);
-  if ((a <= 0) || (b <= 0) || (c <= 0) ||
-       ((a + b) < c) || ((a + c) < b) || ((b + c) < a))
-    printf(" no solucion\n");
-  else
-  {
-    p =(a + b + c)/ 2;
-    area = pow(p * ( p - a ) * ( p - b ) * ( p - c) , 0.5);
-    printf( "la solucion es\n");
-    printf( "area = %f \n", area);
-  }
-  return 0;
+    float a, b, c, p, area; /* a, b, c: lados; p: semiperímetro; area: fórmula de Herón */
+    puts("Introduce el valor de los tres lados");
+    scanf("%f %f %f", &a, &b, &c);
+    if ((a <= 0) || (b <= 0) || (c <= 0) ||
+        ((a + b) < c) || ((a + c) < b) || ((b + c) < a))
+        printf(" no solucion\n");
+    else
+    {
+        p = (a + b + c) / 2;
+        area = pow(p * (p - a) * (p - b) * (p - c), 0.5);
+        printf("la solucion es\n");
+        printf("area = %f \n", area);
+    }
+    return 0;
 }

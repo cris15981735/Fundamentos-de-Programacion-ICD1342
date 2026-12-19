@@ -20,16 +20,16 @@
  */
 
 #include <stdio.h>
-int main(void)   /* CAMBIO: void main -> int main */
+int main(void) /* CAMBIO: void main -> int main */
 {
-  int n;   /* n: número leído */
-  printf("Introduzca n:");
-  scanf("%d", &n);   /* OBSERVACIÓN: solo se vuelve a leer una vez; un if no repite (haría falta un bucle) */
-  if ( n < 0 )
-  {
-    puts("Este número es negativo. Pruebe de nuevo .");
-    scanf("%d", &n);
-  }
-  else
-    printf("conforme. n= %d\n", n);
+    int n; /* n: número leído */
+    printf("Introduzca n:");
+    scanf("%d", &n); /* OBSERVACIÓN: solo se vuelve a leer una vez; un if no repite (haría falta un bucle) */
+    if (n < 0)
+    {
+        puts("Este número es negativo. Pruebe de nuevo .");
+        scanf("%d", &n);
+    }
+    else
+        printf("conforme. n= %d\n", n);
 }

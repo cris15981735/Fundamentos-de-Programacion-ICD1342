@@ -8,12 +8,12 @@
 #include <stdio.h>
 int main()
 {
-    int nota;   /* nota: valor que se compara con 100 */
+    int nota; /* nota: valor que se compara con 100 */
     printf(" dame nota: ");
     scanf("%d", &nota);
     if (nota < 100)
-      printf(" Baja ");
-    else if (nota > 100)   /* CORRECCIÓN: el libro escribía "else if (x >100)m": variable inexistente y una "m" sobrante */
-      printf("Alta");
+        printf(" Baja ");
+    else if (nota > 100) /* CORRECCIÓN: el libro escribía "else if (x >100)m": variable inexistente y una "m" sobrante */
+        printf("Alta");
     return 0;
 }

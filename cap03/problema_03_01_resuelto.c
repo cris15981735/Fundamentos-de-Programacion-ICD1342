@@ -20,10 +20,10 @@
 #define prueba "esto es una prueba"
 int main()
 {
-   char cadena[21]="sale la cadena.";   /* cadena: texto de hasta 20 caracteres más el '\0' */
-   puts(prueba);
-   puts("Escribimos de nuevo.");
-   puts(cadena);
-   puts(&cadena[8]);
-   return 0;
+    char cadena[21] = "sale la cadena."; /* cadena: texto de hasta 20 caracteres más el '\0' */
+    puts(prueba);
+    puts("Escribimos de nuevo.");
+    puts(cadena);
+    puts(&cadena[8]);
+    return 0;
 }

@@ -12,14 +12,14 @@
 #include <stdio.h>
 int main()
 {
-  int a, b, producto, cociente, resto;   /* a, b: datos; producto, cociente y resto de a entre b */
-  puts(" introduzca dos numeros\n");
-  scanf("%d %d", &a, &b);
-  producto = a * b;
-  cociente = a / b;   /* OBSERVACIÓN: si b es 0 la división falla; el libro no lo controla */
-  resto = a % b;
-  printf(" producto = %d\n", producto);
-  printf(" cociente = %d\n", cociente);
-  printf(" resto = %d\n", resto);
-  return 0;
+    int a, b, producto, cociente, resto; /* a, b: datos; producto, cociente y resto de a entre b */
+    puts(" introduzca dos numeros\n");
+    scanf("%d %d", &a, &b);
+    producto = a * b;
+    cociente = a / b; /* OBSERVACIÓN: si b es 0 la división falla; el libro no lo controla */
+    resto = a % b;
+    printf(" producto = %d\n", producto);
+    printf(" cociente = %d\n", cociente);
+    printf(" resto = %d\n", resto);
+    return 0;
 }

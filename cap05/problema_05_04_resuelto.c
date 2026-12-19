@@ -20,32 +20,32 @@
 /* AÑADIDO: main de prueba que empotra el fragmento del libro y lo ejecuta con los dos valores pedidos. */
 int main(void)
 {
-  int primera_opcion;   /* opción del menú (el fragmento usa primera_opcion + 1) */
-  int k;                /* AÑADIDO: recorre los dos casos del enunciado (1 y 2) */
-  for (k = 1; k <= 2; k++)
-  {
-    primera_opcion = k;
-    printf("primera_opcion = %d:\n", primera_opcion);
-    /* --- fragmento del libro --- */
-    switch (primera_opcion + 1)
+    int primera_opcion; /* opción del menú (el fragmento usa primera_opcion + 1) */
+    int k; /* AÑADIDO: recorre los dos casos del enunciado (1 y 2) */
+    for (k = 1; k <= 2; k++)
     {
-      case 1:
-        puts("Cordero asado");
-        break;
-      case 2:
-        puts("Chuleta lechal");
-        break;
-      case 3:
-        puts("Chuletón");
-        /* fall through - sin break, sigue en case 4 (es lo que pregunta el problema) */
-      case 4:
-        puts("Postre de pastel");
-        break;
-      default:
-        puts("Buen apetito");
+        primera_opcion = k;
+        printf("primera_opcion = %d:\n", primera_opcion);
+        /* --- fragmento del libro --- */
+        switch (primera_opcion + 1)
+        {
+            case 1:
+                puts("Cordero asado");
+                break;
+            case 2:
+                puts("Chuleta lechal");
+                break;
+            case 3:
+                puts("Chuletón");
+                /* fall through - sin break, sigue en case 4 (es lo que pregunta el problema) */
+            case 4:
+                puts("Postre de pastel");
+                break;
+            default:
+                puts("Buen apetito");
+        }
     }
-  }
-  return 0;
+    return 0;
 }
 /* OBSERVACIÓN: el código del libro evalúa primera_opcion + 1. Con primera_opcion = 1 se ejecuta
  * case 2 ("Chuleta lechal") y con 2 se ejecuta case 3 y case 4, tal como dice la solución. */

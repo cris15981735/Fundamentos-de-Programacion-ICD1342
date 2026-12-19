@@ -13,11 +13,11 @@
 #include <stdio.h>
 int main()
 {
-  float m, energia;   /* m: masa en gramos; energia: resultado en ergios */
-  const float c = 2.997925e+10;   /* c: velocidad de la luz en cm/s */
-  puts(" introduzca masa\n");
-  scanf("%f", &m);
-  energia = c * m * m * m;   /* OBSERVACIÓN: se conserva la fórmula del enunciado (c*m^3); la de Einstein es E = m*c^2 */
-  printf(" energia en ergios %e\n", energia);
-  return 0;
+    float m, energia; /* m: masa en gramos; energia: resultado en ergios */
+    const float c = 2.997925e+10; /* c: velocidad de la luz en cm/s */
+    puts(" introduzca masa\n");
+    scanf("%f", &m);
+    energia = c * m * m * m; /* OBSERVACIÓN: se conserva la fórmula del enunciado (c*m^3); la de Einstein es E = m*c^2 */
+    printf(" energia en ergios %e\n", energia);
+    return 0;
 }

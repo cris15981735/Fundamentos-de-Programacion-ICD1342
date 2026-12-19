@@ -9,9 +9,9 @@
 int main()
 
 {
-    printf( " Lucas Sánchez García\n");
-    printf( " Calle Marquillos de Mazarambroz, 2\n");
-    printf( " Mazarambroz, TOLEDO\n");
-    printf( " Castilla la Mancha, ESPAÑA\n");
+    printf(" Lucas Sánchez García\n");
+    printf(" Calle Marquillos de Mazarambroz, 2\n");
+    printf(" Mazarambroz, TOLEDO\n");
+    printf(" Castilla la Mancha, ESPAÑA\n");
     return 0;
 }

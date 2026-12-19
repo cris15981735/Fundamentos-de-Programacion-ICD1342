@@ -11,8 +11,8 @@
 
 int main()
 {
-  char ejemplo[50];   /* ejemplo: buffer donde se copia la frase */
-  strcpy (ejemplo, " Es un nuevo ejemplo de programa en C\n");
-  printf("%s", ejemplo);   /* CAMBIO: formato explícito; printf(ejemplo) es inseguro si el texto tuviera '%' */
-  return 0;
+    char ejemplo[50]; /* ejemplo: buffer donde se copia la frase */
+    strcpy(ejemplo, " Es un nuevo ejemplo de programa en C\n");
+    printf("%s", ejemplo); /* CAMBIO: formato explícito; printf(ejemplo) es inseguro si el texto tuviera '%' */
+    return 0;
 }

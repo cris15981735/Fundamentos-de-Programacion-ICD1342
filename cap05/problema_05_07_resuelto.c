@@ -11,12 +11,12 @@
 #include <stdio.h>
 int main()
 {
-  int x = 10;   /* x: valor de prueba fijado por el libro */
-  if (x < 0)
-     printf("%d es negativo\n",x);
-  else if (x <= 100)
-    printf("0 <= x = %d <= 100\n", x);
-  else
-    printf("x = %d > 100\n", x);
-  return 0;
+    int x = 10; /* x: valor de prueba fijado por el libro */
+    if (x < 0)
+        printf("%d es negativo\n", x);
+    else if (x <= 100)
+        printf("0 <= x = %d <= 100\n", x);
+    else
+        printf("x = %d > 100\n", x);
+    return 0;
 }

@@ -15,25 +15,25 @@
  *   Bruto y el Salario Neto de acuerdo con los especificado.
  */
 #include <stdio.h>
-int main(void)   /* CAMBIO: void main -> int main */
+int main(void) /* CAMBIO: void main -> int main */
 {
-    float Horas, Extras, Tasa, SalarioBruto, SalarioNeto;   /* Horas: horas trabajadas; Extras: horas sobre 38; Tasa: pago por hora; salarios bruto y neto */
+    float Horas, Extras, Tasa, SalarioBruto, SalarioNeto; /* Horas: horas trabajadas; Extras: horas sobre 38; Tasa: pago por hora; salarios bruto y neto */
     printf(" dame Horas\n");
-    scanf("%f" , &Horas);
-    if ( Horas <= 38 )
-      Extras = 0;
+    scanf("%f", &Horas);
+    if (Horas <= 38)
+        Extras = 0;
     else
     {
-      Horas = 38;
-      Extras = Horas - 38;   /* OBSERVACIÓN: como Horas ya vale 38, Extras siempre da 0; habría que calcular Extras antes de fijar Horas */
+        Horas = 38;
+        Extras = Horas - 38; /* OBSERVACIÓN: como Horas ya vale 38, Extras siempre da 0; habría que calcular Extras antes de fijar Horas */
     }
     printf("introduzca Tasa\n");
-    scanf("%f",&Tasa);
+    scanf("%f", &Tasa);
     SalarioBruto = Horas * Tasa + Extras * Tasa * 1.5;
     if (SalarioBruto < 50000.0)
-      SalarioNeto = SalarioBruto;
+        SalarioNeto = SalarioBruto;
     else
-      SalarioNeto = SalarioBruto * 0.9;   /* CORRECCIÓN: el libro escribía "0,9" (operador coma: el resultado era 0) */
+        SalarioNeto = SalarioBruto * 0.9; /* CORRECCIÓN: el libro escribía "0,9" (operador coma: el resultado era 0) */
     printf(" Salario bruto %f \n", SalarioBruto);
-    printf(" Salario neto %f \n", SalarioNeto) ;
+    printf(" Salario neto %f \n", SalarioNeto);
 }

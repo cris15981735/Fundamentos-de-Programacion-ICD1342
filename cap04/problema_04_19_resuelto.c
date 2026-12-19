@@ -14,17 +14,17 @@
 #include <stdio.h>
 int main()
 {
-  float pies, pulgadas, yardas, metros, centimetros;   /* pies: dato; el resto, sus equivalencias */
-  puts(" introduzca pies\n");
-  scanf("%f", &pies);
-  pulgadas = pies * 12;
-  yardas = pies / 3;
-  centimetros = pulgadas * 2.54;   /* CORRECCIÓN: identificador con tilde en el libro */
-  metros = centimetros / 100;   /* CORRECCIÓN: identificador con tilde en el libro */
-  printf(" pies %f \n", pies);
-  printf(" pulgadas %f\n", pulgadas);
-  printf(" yardas %f\n", yardas);
-  printf(" centimetros %f\n", centimetros);
-  printf(" metros %f\n", metros);
-  return 0;
+    float pies, pulgadas, yardas, metros, centimetros; /* pies: dato; el resto, sus equivalencias */
+    puts(" introduzca pies\n");
+    scanf("%f", &pies);
+    pulgadas = pies * 12;
+    yardas = pies / 3;
+    centimetros = pulgadas * 2.54; /* CORRECCIÓN: identificador con tilde en el libro */
+    metros = centimetros / 100; /* CORRECCIÓN: identificador con tilde en el libro */
+    printf(" pies %f \n", pies);
+    printf(" pulgadas %f\n", pulgadas);
+    printf(" yardas %f\n", yardas);
+    printf(" centimetros %f\n", centimetros);
+    printf(" metros %f\n", metros);
+    return 0;
 }

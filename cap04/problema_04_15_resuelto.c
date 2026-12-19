@@ -8,13 +8,13 @@
 #include <stdio.h>
 int main()
 {
-  int x, y, Mayor;   /* x, y: datos; Mayor: el mayor de los dos */
-  puts(" introduzca dos numeros\n");
-  scanf("%d %d", &x, &y);
-  Mayor = x;
-  if (x < y)
-    Mayor = y;
+    int x, y, Mayor; /* x, y: datos; Mayor: el mayor de los dos */
+    puts(" introduzca dos numeros\n");
+    scanf("%d %d", &x, &y);
+    Mayor = x;
+    if (x < y)
+        Mayor = y;
 
-  printf(" el mayor es %d\n", Mayor);   /* CAMBIO: sangría corregida (no pertenece al if) */
-  return 0;
+    printf(" el mayor es %d\n", Mayor); /* CAMBIO: sangría corregida (no pertenece al if) */
+    return 0;
 }

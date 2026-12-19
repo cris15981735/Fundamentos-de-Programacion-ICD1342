@@ -19,47 +19,47 @@
 #include <stdio.h>
 
 // función primo: devuelve 1 si x es primo
-int primo( int x)
+int primo(int x)
 {
-  int d = 2;   /* d: posible divisor, empieza en 2 */
-  // los únicos primos son los que son divisibles
-  // por si mismos y por la unidad.
-  while ( x %d != 0)
-    d++;
-  return (d == x);
+    int d = 2; /* d: posible divisor, empieza en 2 */
+    // los únicos primos son los que son divisibles
+    // por si mismos y por la unidad.
+    while (x % d != 0)
+        d++;
+    return (d == x);
 }
 
 // función potencia de dos: devuelve 1 si x es potencia de 2
-int p2( int x)
+int p2(int x)
 {
-  int d = 2;   /* d: divisor fijo 2 */
-  while ( x %d == 0)
-    x = x / 2;
-  return (x == 1);
+    int d = 2; /* d: divisor fijo 2 */
+    while (x % d == 0)
+        x = x / 2;
+    return (x == 1);
 }
 
 // programa principal
 int main()
 {
-  int x;   /* x: número leído */
-  puts(" introduzca numero entero \n");
-  scanf(" %d", &x);   /* CORRECCIÓN: el libro usaba " %d " (el espacio final obliga a teclear otro dato no blanco) */
-  if (x < 0)
-    printf("%d es negativo\n", x);
-  else if (x > 30)
-    printf(" x = %d > 30\n",x);
-  else if (primo(x))   /* CORRECCIÓN: el libro escribía "elseif" */
-  {
-     if (x == 2)
-        printf("x= %d es primo y potencia de dos\n",x);
-     else
-        printf("x = %d es primo y no potencia de dos \n", x);
-  }
-  else if (p2( x ))
-    printf("x = %d es compuesto y potencia de dos\n", x);
-  else
-    printf("x = %d es compuesto y no potencia de dos\n",x);
-  return 0;
+    int x; /* x: número leído */
+    puts(" introduzca numero entero \n");
+    scanf(" %d", &x); /* CORRECCIÓN: el libro usaba " %d " (el espacio final obliga a teclear otro dato no blanco) */
+    if (x < 0)
+        printf("%d es negativo\n", x);
+    else if (x > 30)
+        printf(" x = %d > 30\n", x);
+    else if (primo(x)) /* CORRECCIÓN: el libro escribía "elseif" */
+    {
+        if (x == 2)
+            printf("x= %d es primo y potencia de dos\n", x);
+        else
+            printf("x = %d es primo y no potencia de dos \n", x);
+    }
+    else if (p2(x))
+        printf("x = %d es compuesto y potencia de dos\n", x);
+    else
+        printf("x = %d es compuesto y no potencia de dos\n", x);
+    return 0;
 }
 /* OBSERVACIÓN: con x = 1, primo() no termina (1 % d nunca es 0 para d >= 2), y con x = 0,
  * p2() no termina (0 / 2 sigue siendo 0). El libro no trata estos casos. */

@@ -9,7 +9,7 @@
 #include <stdio.h>
 int main()
 {
-  printf("Bienvenido a la programación en C\n");
-  printf(" Pronto comenzaremos a programar en C\n");
-  return 0;
+    printf("Bienvenido a la programación en C\n");
+    printf(" Pronto comenzaremos a programar en C\n");
+    return 0;
 }

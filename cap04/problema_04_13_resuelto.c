@@ -23,20 +23,20 @@
 #include <math.h>
 int main()
 {
-  const float G = 6.673e-8;   /* G: constante de gravitación (unidades CGS) */
+    const float G = 6.673e-8; /* G: constante de gravitación (unidades CGS) */
 
-    float masa1,masa2, distancia,fuerza;   /* masa1, masa2 en gramos; distancia en cm; fuerza en dinas */
+    float masa1, masa2, distancia, fuerza; /* masa1, masa2 en gramos; distancia en cm; fuerza en dinas */
     puts(" dame la masa de los dos cuerpos en gramos\n");
-    scanf("%f %f",&masa1, &masa2);
+    scanf("%f %f", &masa1, &masa2);
     puts(" dame la distancia entre ellos en centimetros\n");
-    scanf("%f",&distancia);
-    if (( masa1 <= 0 ) || ( masa2 <= 0) || ( distancia <= 0 ))
-      printf(" no solucion\n");
+    scanf("%f", &distancia);
+    if ((masa1 <= 0) || (masa2 <= 0) || (distancia <= 0))
+        printf(" no solucion\n");
     else
-{
+    {
         fuerza = G * masa1 * masa2 / (distancia * distancia);
-        printf( "la solucion es\n");
-        printf( "Fuerza en dinas = %f \n", fuerza);
+        printf("la solucion es\n");
+        printf("Fuerza en dinas = %f \n", fuerza);
     }
     return 0;
 }

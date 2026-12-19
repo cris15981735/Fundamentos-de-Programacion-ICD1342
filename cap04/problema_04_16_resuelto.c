@@ -13,10 +13,10 @@
 #include <stdio.h>
 int main()
 {
-  int hectometros, decametros, metros, decimetros;   /* datos de entrada y resultado en decímetros */
-  printf("Introduzca hectometros, decametros y metros ");
-  scanf("%d %d %d",&hectometros, &decametros, &metros);
-  decimetros = ((hectometros * 10 + decametros) * 10 + metros)*10;   /* CORRECCIÓN: el libro usaba identificadores con tilde (decímetros, hectómetros) */
-  printf (" numero de decimetros es %d \n", decimetros);
-  return 0;
+    int hectometros, decametros, metros, decimetros; /* datos de entrada y resultado en decímetros */
+    printf("Introduzca hectometros, decametros y metros ");
+    scanf("%d %d %d", &hectometros, &decametros, &metros);
+    decimetros = ((hectometros * 10 + decametros) * 10 + metros) * 10; /* CORRECCIÓN: el libro usaba identificadores con tilde (decímetros, hectómetros) */
+    printf(" numero de decimetros es %d \n", decimetros);
+    return 0;
 }

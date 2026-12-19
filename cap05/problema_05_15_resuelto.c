@@ -14,22 +14,22 @@
  */
 
 #include <stdio.h>
-int main(void)   /* CAMBIO: void main -> int main */
+int main(void) /* CAMBIO: void main -> int main */
 {
-  float nota;   /* nota: calificación de 0 a 10 */
-  printf(" dame nota\n");
-  scanf("%f", &nota);
-  if(( nota < 0.0 ) || ( nota > 10 ))
+    float nota; /* nota: calificación de 0 a 10 */
+    printf(" dame nota\n");
+    scanf("%f", &nota);
+    if ((nota < 0.0) || (nota > 10))
 
-      printf(" error en nota ");
-    else if ( nota < 5.0 )
-      printf("Suspenso");
-    else if( nota < 6.5 )
-      printf("Aprobado");
-    else if ( nota < 8.5)
-      printf("Notable");
-    else if ( nota < 10)
-      printf("Sobresaliente");
+        printf(" error en nota ");
+    else if (nota < 5.0)
+        printf("Suspenso");
+    else if (nota < 6.5)
+        printf("Aprobado");
+    else if (nota < 8.5)
+        printf("Notable");
+    else if (nota < 10)
+        printf("Sobresaliente");
     else
-      printf("Matricula de Honor");
+        printf("Matricula de Honor");
 }

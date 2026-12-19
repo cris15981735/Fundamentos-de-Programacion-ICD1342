@@ -13,22 +13,22 @@
 #include <stdio.h>
 int main()
 {
-  int semanas, dias, horas, minutos, segundos, acu;   /* acu: segundos que quedan por repartir; el resto son los resultados */
-  printf("Introduzca segundos ");
-  scanf("%d",&acu);
-  segundos = acu % 60;
-  acu = acu / 60;
-  minutos = acu % 60;
-  acu = acu / 60;
-  horas = acu % 24;
-  acu = acu / 24;
-  dias = acu % 7;
-  semanas = acu / 7;
-  printf (" numero de segundos %d\n", segundos);
-  printf (" numero de minutos %d\n", minutos);
-  printf (" numero de horas %d\n", horas);
-  printf (" numero de dias %d\n", dias);
+    int semanas, dias, horas, minutos, segundos, acu; /* acu: segundos que quedan por repartir; el resto son los resultados */
+    printf("Introduzca segundos ");
+    scanf("%d", &acu);
+    segundos = acu % 60;
+    acu = acu / 60;
+    minutos = acu % 60;
+    acu = acu / 60;
+    horas = acu % 24;
+    acu = acu / 24;
+    dias = acu % 7;
+    semanas = acu / 7;
+    printf(" numero de segundos %d\n", segundos);
+    printf(" numero de minutos %d\n", minutos);
+    printf(" numero de horas %d\n", horas);
+    printf(" numero de dias %d\n", dias);
 
-    printf (" numero de semanas %d\n", semanas);
+    printf(" numero de semanas %d\n", semanas);
     return 0;
 }

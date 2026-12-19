@@ -15,20 +15,20 @@
 #include <stdio.h>
 int main()
 {
-    float a, b, c,d,e,f,denominador,x,y;   /* a..f: coeficientes de ax+by=c y dx+ey=f; denominador: determinante; x, y: solución */
+    float a, b, c, d, e, f, denominador, x, y; /* a..f: coeficientes de ax+by=c y dx+ey=f; denominador: determinante; x, y: solución */
     puts("Introduce el valor de a de b y de c");
-    scanf("%f %f %f",&a,&b,&c);
+    scanf("%f %f %f", &a, &b, &c);
     puts("Introduce el valor de d de e y de f");
-    scanf("%f %f %f",&d,&e,&f);
-    denominador= a*e-b*d;
-    if (denominador==0)
-      printf(" no solucion\n");
+    scanf("%f %f %f", &d, &e, &f);
+    denominador = a * e - b * d;
+    if (denominador == 0)
+        printf(" no solucion\n");
     else
     {
-      x = (c * e - b * f) / denominador;
-      y = (a * f - c * d) / denominador;
-      printf( "la solucion es\n");
-      printf( "%f %f \n", x, y);
+        x = (c * e - b * f) / denominador;
+        y = (a * f - c * d) / denominador;
+        printf("la solucion es\n");
+        printf("%f %f \n", x, y);
     }
     return 0;
-  }
+}

@@ -18,9 +18,9 @@
 #include <stdio.h>
 int main()
 {
-  char pax[] = "Juan Sin Miedo";   /* pax: el tamaño lo calcula el compilador según el literal */
-  printf("%s %s\n",pax,&pax[4]);
-  puts(pax);
-  puts(&pax[4]);
-  return 0;
+    char pax[] = "Juan Sin Miedo"; /* pax: el tamaño lo calcula el compilador según el literal */
+    printf("%s %s\n", pax, &pax[4]);
+    puts(pax);
+    puts(&pax[4]);
+    return 0;
 }

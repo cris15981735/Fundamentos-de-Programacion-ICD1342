@@ -6,10 +6,10 @@
  */
 
 #include <stdio.h>
-int main(void)   /* CAMBIO: void main -> int main */
+int main(void) /* CAMBIO: void main -> int main */
 {
-  printf("*******\n");
-  printf("*       *\n");
+    printf("*******\n");
+    printf("*       *\n");
 
     printf("*       *\n");
     printf("*       *\n");

@@ -9,11 +9,11 @@
 #include <stdio.h>
 int main()
 {
-  float x,y;   /* x: longitud; y: anchura de la habitación */
-  printf(" dame la longitud de la habitacion\n");
-  scanf("%f",&x);
-  printf(" dame la anchurade la habitacion\n");
-  scanf("%f",&y);
-  printf("su superficie es %10.4f", x * y);
-  return 0;
+    float x, y; /* x: longitud; y: anchura de la habitación */
+    printf(" dame la longitud de la habitacion\n");
+    scanf("%f", &x);
+    printf(" dame la anchurade la habitacion\n");
+    scanf("%f", &y);
+    printf("su superficie es %10.4f", x * y);
+    return 0;
 }

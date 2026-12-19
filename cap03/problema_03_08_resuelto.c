@@ -22,7 +22,7 @@
  */
 
 #include <stdio.h>
-int main(void)   /* CAMBIO: void main -> int main */
+int main(void) /* CAMBIO: void main -> int main */
 {
-  printf(" El lenguaje de programación C\n");
+    printf(" El lenguaje de programación C\n");
 }

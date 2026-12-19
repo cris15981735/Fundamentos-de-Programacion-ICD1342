@@ -10,18 +10,18 @@
  */
 
 #include <stdio.h>
-int main(void)   /* CAMBIO: void main -> int main */
+int main(void) /* CAMBIO: void main -> int main */
 {
-  float x, Mayor;   /* x: número leído; Mayor: máximo hasta el momento */
-  int i;   /* i: contador de los números 2 a 5 */
-  printf(" dame numero\n");
-  scanf("%f" , &Mayor);
-  for(i = 2; i <= 5; i++)
-  {
+    float x, Mayor; /* x: número leído; Mayor: máximo hasta el momento */
+    int i; /* i: contador de los números 2 a 5 */
     printf(" dame numero\n");
-    scanf("%f" , &x);
-    if( Mayor < x)
-       Mayor = x;
-  }
-  printf(" el mayor es %f\n", Mayor);
+    scanf("%f", &Mayor);
+    for (i = 2; i <= 5; i++)
+    {
+        printf(" dame numero\n");
+        scanf("%f", &x);
+        if (Mayor < x)
+            Mayor = x;
+    }
+    printf(" el mayor es %f\n", Mayor);
 }

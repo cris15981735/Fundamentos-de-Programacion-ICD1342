@@ -9,10 +9,10 @@
 #include <stdio.h>
 int main()
 {
-  int x;   /* x: número leído y luego su doble */
-  printf(" dame un numero entero\n");
-  scanf("%d", &x);
-  x = 2 * x;
-  printf("su doble es %d", x);
-  return 0;   /* CORRECCIÓN: faltaba ";" */
+    int x; /* x: número leído y luego su doble */
+    printf(" dame un numero entero\n");
+    scanf("%d", &x);
+    x = 2 * x;
+    printf("su doble es %d", x);
+    return 0; /* CORRECCIÓN: faltaba ";" */
 }

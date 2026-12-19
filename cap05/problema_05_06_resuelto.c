@@ -13,14 +13,14 @@
 #include <stdio.h>
 int main()
 {
-  int n1,n2,n3, mayor;   /* n1..n3: números leídos; mayor: el mayor encontrado */
-  puts(" introduzca tres nuumeros ");
-  scanf(" %d %d %d", &n1, &n2,&n3);
-  mayor = n1;
-  if(mayor < n2)
-    mayor = n2;
-  if(mayor < n3)
-    mayor = n3;
-  printf(" el mayor es %d\n", mayor);
-  return 0;
+    int n1, n2, n3, mayor; /* n1..n3: números leídos; mayor: el mayor encontrado */
+    puts(" introduzca tres nuumeros ");
+    scanf(" %d %d %d", &n1, &n2, &n3);
+    mayor = n1;
+    if (mayor < n2)
+        mayor = n2;
+    if (mayor < n3)
+        mayor = n3;
+    printf(" el mayor es %d\n", mayor);
+    return 0;
 }

@@ -9,12 +9,12 @@
 
 int main()
 {
-    float base, altura;   /* base, altura: medidas leídas del cilindro */
+    float base, altura; /* base, altura: medidas leídas del cilindro */
     printf("Introduzca base: ");
-    scanf("%f",&base);
+    scanf("%f", &base);
     printf("Introduzca altura\n");
-    scanf("%f",&altura);
+    scanf("%f", &altura);
     printf("Base leída %f\n", base);
     printf("Altura leída %f ", altura);
     return 0;
-  }
+}

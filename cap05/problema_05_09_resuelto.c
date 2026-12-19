@@ -12,26 +12,26 @@
  */
 
 #include <stdio.h>
-int bisiesto( int x);
+int bisiesto(int x);
 
 int main()
 {
-  int x;   /* x: año leído */
-  puts(" introduzca año entero \n");
-  scanf(" %d", &x);
-  if (bisiesto(x))
-    printf("%d es bisiesto\n", x);
-  else
-    printf (" %d no es un año bisiesto \n", x);
-  return 0;
+    int x; /* x: año leído */
+    puts(" introduzca año entero \n");
+    scanf(" %d", &x);
+    if (bisiesto(x))
+        printf("%d es bisiesto\n", x);
+    else
+        printf(" %d no es un año bisiesto \n", x);
+    return 0;
 }
 
-int bisiesto( int x)
+int bisiesto(int x)
 {
-  if (x % 400 ==0)
-    return 1;
-  else if (x % 100 == 0)
-    return 0;
-  else
-  return (x % 4 == 0);
+    if (x % 400 == 0)
+        return 1;
+    else if (x % 100 == 0)
+        return 0;
+    else
+        return (x % 4 == 0);
 }

@@ -20,29 +20,29 @@
  */
 
 #include <stdio.h>
-int main(void)   /* CAMBIO: void main -> int main */
+int main(void) /* CAMBIO: void main -> int main */
 {
-  int nota1,nota2,nota3,nota4;   /* nota1..nota4: puntuaciones de 0 a 100 */
-  float media;   /* media: promedio real */
-  printf("Dame nota 1 ");
-  scanf("%d", &nota1);   /* CORRECCIÓN: el libro escribía "&d" en vez de "%d" */
-  printf("Dame nota 2 ");
-  scanf("%d", &nota2);   /* CORRECCIÓN: el libro escribía "&d" en vez de "%d" */
-  printf("Dame nota 3 ");
-  scanf("%d", &nota3);   /* CORRECCIÓN: el libro escribía "&d" en vez de "%d" */
-  printf("Dame nota 4 ");
-  scanf("%d", &nota4);   /* CORRECCIÓN: el libro escribía "&d" en vez de "%d" */
-  media = (float)(nota1 + nota2 + nota3 + nota4) / (float)4;
-  if(( media < 0) || ( media > 100 ))
-    printf("fuera de rango ");
-  else if( media >= 90)
-    printf(" media = %f A", media);
-  else if(media >= 80)
-    printf(" media = %f B", media);
-  else if(media >= 70)
-    printf(" media = %f C", media);
-  else if(media >= 60)
-    printf(" media = %f D", media);
-  else
-    printf(" media = %f E", media);
+    int nota1, nota2, nota3, nota4; /* nota1..nota4: puntuaciones de 0 a 100 */
+    float media; /* media: promedio real */
+    printf("Dame nota 1 ");
+    scanf("%d", &nota1); /* CORRECCIÓN: el libro escribía "&d" en vez de "%d" */
+    printf("Dame nota 2 ");
+    scanf("%d", &nota2); /* CORRECCIÓN: el libro escribía "&d" en vez de "%d" */
+    printf("Dame nota 3 ");
+    scanf("%d", &nota3); /* CORRECCIÓN: el libro escribía "&d" en vez de "%d" */
+    printf("Dame nota 4 ");
+    scanf("%d", &nota4); /* CORRECCIÓN: el libro escribía "&d" en vez de "%d" */
+    media = (float)(nota1 + nota2 + nota3 + nota4) / (float)4;
+    if ((media < 0) || (media > 100))
+        printf("fuera de rango ");
+    else if (media >= 90)
+        printf(" media = %f A", media);
+    else if (media >= 80)
+        printf(" media = %f B", media);
+    else if (media >= 70)
+        printf(" media = %f C", media);
+    else if (media >= 60)
+        printf(" media = %f D", media);
+    else
+        printf(" media = %f E", media);
 }

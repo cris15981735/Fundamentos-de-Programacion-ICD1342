@@ -15,20 +15,20 @@
 #include <math.h>
 int main()
 {
-  const float pi = 3.141592;
-  float cateto1, cateto2, hipotenusa, angulo;   /* catetos leídos; hipotenusa; angulo: ángulo opuesto a cateto1 en grados */
-  puts("Introduce el valor de los catetos");
-  scanf("%f %f",&cateto1, &cateto2);
-  if (( cateto1 <= 0 ) || ( cateto2 <= 0 ))
-    printf(" no solucion\n");
-  else
-  {
-    hipotenusa = sqrt( cateto1 * cateto1 + cateto2 * cateto2 );
-    angulo = 180 / pi * asin( cateto1 / hipotenusa);   /* ángulo en grados */
-    printf( "la solucion es\n");
-    printf( "hipotenusa = %f \n", hipotenusa);
-    printf("       angulo = %f º\n", angulo);
-    printf(" otro angulo = %f º\n", 90 - angulo);
-  }
-  return 0;
+    const float pi = 3.141592;
+    float cateto1, cateto2, hipotenusa, angulo; /* catetos leídos; hipotenusa; angulo: ángulo opuesto a cateto1 en grados */
+    puts("Introduce el valor de los catetos");
+    scanf("%f %f", &cateto1, &cateto2);
+    if ((cateto1 <= 0) || (cateto2 <= 0))
+        printf(" no solucion\n");
+    else
+    {
+        hipotenusa = sqrt(cateto1 * cateto1 + cateto2 * cateto2);
+        angulo = 180 / pi * asin(cateto1 / hipotenusa); /* ángulo en grados */
+        printf("la solucion es\n");
+        printf("hipotenusa = %f \n", hipotenusa);
+        printf("       angulo = %f º\n", angulo);
+        printf(" otro angulo = %f º\n", 90 - angulo);
+    }
+    return 0;
 }

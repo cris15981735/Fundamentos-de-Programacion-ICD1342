@@ -13,9 +13,9 @@
 #include <stdio.h>
 int main()
 {
-  char n, a;   /* n: inicial del nombre; a: inicial del apellido */
-  printf("Introduzca la incial de su nombre y su apellido: ");
-  scanf("%c %c",&n,&a);
-  printf("Hola, %c . %c .\n",n,a);
-  return 0;
+    char n, a; /* n: inicial del nombre; a: inicial del apellido */
+    printf("Introduzca la incial de su nombre y su apellido: ");
+    scanf("%c %c", &n, &a);
+    printf("Hola, %c . %c .\n", n, a);
+    return 0;
 }

@@ -17,10 +17,10 @@
 #include <stdio.h>
 int main()
 {
-  int x;   /* x: entero leído */
-  char y ;   /* y: carácter leído; con %d se muestra su código ASCII */
-  scanf("%d %c",& x,         & y);
+    int x; /* x: entero leído */
+    char y; /* y: carácter leído; con %d se muestra su código ASCII */
+    scanf("%d %c", &x, &y);
 
-    printf("%d %d %c", x,        y,   y);
+    printf("%d %d %c", x, y, y);
     return 0;
 }
