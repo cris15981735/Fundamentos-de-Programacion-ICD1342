@@ -48,7 +48,7 @@ Para compilar todo: `for f in cap*/*.c; do gcc -std=c11 -Wall -Wextra -pedantic 
 | 7 | Funciones | 23 | 10 | [cap07](cap07/) | ✅ subido |
 | 8 | Recursividad | 14 | 9 | [cap08](cap08/) | ✅ subido |
 | 9 | Arrays (listas y tablas) | 24 | 14 | [cap09](cap09/) | ✅ subido |
-| 10 | Algoritmos de ordenación y búsqueda | 13 | 13 | cap10 | ⏳ pendiente |
+| 10 | Algoritmos de ordenación y búsqueda | 13 | 13 | [cap10](cap10/) | ✅ subido |
 | 11 | Estructuras y uniones | 19 | 10 | cap11 | ⏳ pendiente |
 | 12 | Punteros (apuntadores) | 18 | 11 | cap12 | ⏳ pendiente |
 | 13 | Asignación dinámica de memoria | 15 | 5 | cap13 | ⏳ pendiente |
@@ -62,13 +62,14 @@ Para compilar todo: `for f in cap*/*.c; do gcc -std=c11 -Wall -Wextra -pedantic 
 
 ## TODO
 
-- Capítulos por subir: 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20.
+- Capítulos por subir: 11, 12, 13, 14, 15, 16, 17, 18, 19, 20.
 - Capítulo 3: 1 archivo(s) con `TODO` (buscar `TODO` en [cap03](cap03/)).
 - Capítulo 4: 1 archivo(s) con `TODO` (buscar `TODO` en [cap04](cap04/)).
 - Capítulo 5: 2 archivo(s) con `TODO` (buscar `TODO` en [cap05](cap05/)).
 - Capítulo 6: 2 archivo(s) con `TODO` (buscar `TODO` en [cap06](cap06/)).
 - Capítulo 7: 3 archivo(s) con `TODO` (buscar `TODO` en [cap07](cap07/)).
 - Capítulo 9: 5 archivo(s) con `TODO` (buscar `TODO` en [cap09](cap09/)).
+- Capítulo 10: 2 archivo(s) con `TODO` (buscar `TODO` en [cap10](cap10/)).
 - Comentarios por variable: añadidos en el código que se intervino; el resto conserva los comentarios del libro.
 
 ## Enunciados reescritos
@@ -88,6 +89,9 @@ Ninguno por ahora.
 - `gets()` (eliminada en C11) se reemplaza por `fgets()` y se quita el salto de línea final (CAMBIO).
 - La portada (`cover.png`) es la página 1 del PDF.
 - Se trabaja en la rama `claude/project-thread-gvi5mk` (al ser el primer push en un repositorio vacío, queda como rama por defecto).
+- Artefactos tipográficos del PDF dentro del código (`i - -`, `—`, `< =`, `> =`, palabras pegadas como `intn`, comillas tipográficas) se normalizan; se anotan solo la primera vez en cada archivo.
+- Fórmulas matemáticas que el PDF extrae desordenadas (subíndices, sumatorias, superíndices) se reescriben en notación lineal (`m^r`, `suma desde i = 1 hasta n`) sin cambiar datos.
+- Los `main` de prueba añadidos usan datos pequeños elegidos para poder comprobar el resultado a mano.
 
 ## Contribuciones
 
