@@ -38,8 +38,8 @@ Se marca [x] cuando el archivo está terminado, compila y está subido.
 - [x] cap20/problema_20_15_resuelto.c
 
 ## Código del libro que no funciona (versión corregida)
-- [ ] cap12/problema_12_14_resuelto.c
-- [ ] cap12/problema_12_16_resuelto.c
+- [x] cap12/problema_12_14_resuelto.c
+- [x] cap12/problema_12_16_resuelto.c
 - [ ] cap13/problema_13_11_resuelto.c
 - [ ] cap13/problema_13_14_resuelto.c
 - [ ] cap14/problema_14_20_resuelto.c
