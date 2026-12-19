@@ -1,0 +1,96 @@
+# Fundamentos de Programación (ICD1342): problemas del Schaum de C
+
+<img src="cover.png" alt="Portada" width="200">
+
+Problemas resueltos y propuestos de **C: Algoritmos, programación y estructuras de datos** (Serie Schaum), de Luis Joyanes Aguilar, Andrés Castillo Sanz, Lucas Sánchez García e Ignacio Zahonero Martínez.
+
+- **Edición:** 1.ª edición en español, McGraw-Hill/Interamericana de España, 2005.
+- **ISBN:** 84-481-4514-3.
+- **Alcance:** capítulos 3 a 20 (los capítulos 1 y 2 no se incluyen). Sin ejemplos ni teoría. Índice completo en [indice.md](indice.md).
+
+## Convención de nombres
+
+```
+capNN/problema_NN_MM_resuelto.c             problema resuelto NN.MM
+capNN/problema_NN_MM_propuesto.c            problema propuesto NN.MM (solo enunciado)
+capNN/problema_NN_MM_gestion_propuesto.c    "Problemas de programación de gestión" NN.MM (caps. 11, 12 y 15)
+```
+
+Cada archivo empieza con el número, la página del libro y el enunciado. Marcas en el código:
+
+| Marca | Significado |
+|---|---|
+| `CAMBIO` | Se reemplazó algo no estándar (`void main`, `conio.h`, `clrscr()`, `gets()`...). |
+| `CORRECCIÓN` | El código del libro no compilaba, se colgaba o tenía una errata evidente. |
+| `OBSERVACIÓN` | Error lógico del libro que se conserva tal cual. |
+| `AÑADIDO` | `main` de prueba agregado (el libro solo da funciones). |
+| `DEPENDENCIA` | Código mínimo tomado de un ejemplo o problema anterior para poder compilar. |
+| `RECONSTRUIDA` | Función que el libro remite a su web, reconstruida desde el pseudocódigo. |
+| `TODO` | Texto ilegible, ambiguo o ausente en el PDF (con página). |
+
+## Cómo compilar
+
+```bash
+gcc -std=c11 -Wall -Wextra -pedantic -o prog cap07/problema_07_01_resuelto.c -lm
+./prog
+```
+
+Para compilar todo: `for f in cap*/*.c; do gcc -std=c11 -Wall -Wextra -pedantic -o /tmp/p "$f" -lm || echo "FALLA: $f"; done`
+
+## Capítulos
+
+| Cap. | Tema | Resueltos | Propuestos | Carpeta | Estado |
+|---|---|---|---|---|---|
+| 3 | El lenguaje C: elementos básicos | 12 | 10 | [cap03](cap03/) | ✅ subido |
+| 4 | Operadores y expresiones | 20 | 10 | cap04 | ⏳ pendiente |
+| 5 | Estructuras de selección: sentencias if y switch | 21 | 10 | cap05 | ⏳ pendiente |
+| 6 | Estructuras de control: bucles | 29 | 16 | cap06 | ⏳ pendiente |
+| 7 | Funciones | 23 | 10 | cap07 | ⏳ pendiente |
+| 8 | Recursividad | 14 | 9 | cap08 | ⏳ pendiente |
+| 9 | Arrays (listas y tablas) | 24 | 14 | cap09 | ⏳ pendiente |
+| 10 | Algoritmos de ordenación y búsqueda | 13 | 13 | cap10 | ⏳ pendiente |
+| 11 | Estructuras y uniones | 19 | 10 | cap11 | ⏳ pendiente |
+| 12 | Punteros (apuntadores) | 18 | 11 | cap12 | ⏳ pendiente |
+| 13 | Asignación dinámica de memoria | 15 | 5 | cap13 | ⏳ pendiente |
+| 14 | Cadenas | 18 | 11 | cap14 | ⏳ pendiente |
+| 15 | Entrada y salida por archivos | 20 | 10 | cap15 | ⏳ pendiente |
+| 16 | Organización de datos en un archivo | 16 | 10 | cap16 | ⏳ pendiente |
+| 17 | Tipos abstractos de datos TAD/objetos | 11 | 10 | cap17 | ⏳ pendiente |
+| 18 | Listas enlazadas | 23 | 14 | cap18 | ⏳ pendiente |
+| 19 | Pilas y colas | 16 | 10 | cap19 | ⏳ pendiente |
+| 20 | Árboles | 18 | 13 | cap20 | ⏳ pendiente |
+
+## TODO
+
+- Capítulos por subir: 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20.
+- Capítulo 3: 1 archivo(s) con `TODO` (buscar `TODO` en [cap03](cap03/)).
+- Comentarios por variable: añadidos en el código que se intervino; el resto conserva los comentarios del libro.
+
+## Enunciados reescritos
+
+Ninguno por ahora.
+
+## Decisiones
+
+- Se omiten los capítulos 1 y 2 por indicación del usuario.
+- Numeración del libro conservada. 14.17, 14.18 (resueltos) y 18.10 (propuesto) no existen en el libro: no se crean archivos.
+- En los capítulos 11, 12 y 15 la sección "Problemas (propuestos) de programación de gestión" reinicia la numeración; se nombra `problema_NN_MM_gestion_propuesto.c` para no chocar con los propuestos normales.
+- En los capítulos 9 y 14 el título de los resueltos está impreso como "Problemas propuestos"; se siguen el índice del libro y el contenido (traen solución), por lo que se tratan como resueltos.
+- Problemas cuya codificación remite a la web del libro: se dejan con enunciado y análisis en comentario, `main` vacío y `TODO`. No se reconstruye código si el libro no da pseudocódigo.
+- Problemas de "depurar": la versión con errores se conserva como comentario y se compila la versión corregida del libro.
+- Problemas de "¿cuál es la salida?": se compila el programa del enunciado; la salida del libro queda en el comentario y se comparó con la ejecución real (diferencias anotadas como OBSERVACIÓN).
+- `main` sin `return 0` final: se acepta, porque en C99/C11 `main` devuelve 0 implícitamente.
+- `gets()` (eliminada en C11) se reemplaza por `fgets()` y se quita el salto de línea final (CAMBIO).
+- La portada (`cover.png`) es la página 1 del PDF.
+- Se trabaja en la rama `claude/project-thread-gvi5mk` (al ser el primer push en un repositorio vacío, queda como rama por defecto).
+
+## Contribuciones
+
+¿Encontraste un error, una solución mejor o quieres completar un `TODO`? ¡Tu aporte es bienvenido!
+
+1. Haz un *fork* del repositorio.
+2. Crea una rama para tu cambio: `git checkout -b mejora/descripcion-corta`.
+3. Comprueba que compila sin advertencias con `gcc -std=c11 -Wall -Wextra -pedantic`.
+4. Abre un *pull request* explicando qué cambiaste y por qué (indica el número de problema y la página).
+
+Si prefieres no programar, abre un *issue* describiendo el problema.
