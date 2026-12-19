@@ -42,7 +42,7 @@ Para compilar todo: `for f in cap*/*.c; do gcc -std=c11 -Wall -Wextra -pedantic 
 | Cap. | Tema | Resueltos | Propuestos | Carpeta | Estado |
 |---|---|---|---|---|---|
 | 3 | El lenguaje C: elementos básicos | 12 | 10 | [cap03](cap03/) | ✅ subido |
-| 4 | Operadores y expresiones | 20 | 10 | cap04 | ⏳ pendiente |
+| 4 | Operadores y expresiones | 20 | 10 | [cap04](cap04/) | ✅ subido |
 | 5 | Estructuras de selección: sentencias if y switch | 21 | 10 | cap05 | ⏳ pendiente |
 | 6 | Estructuras de control: bucles | 29 | 16 | cap06 | ⏳ pendiente |
 | 7 | Funciones | 23 | 10 | cap07 | ⏳ pendiente |
@@ -62,8 +62,9 @@ Para compilar todo: `for f in cap*/*.c; do gcc -std=c11 -Wall -Wextra -pedantic 
 
 ## TODO
 
-- Capítulos por subir: 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20.
+- Capítulos por subir: 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20.
 - Capítulo 3: 1 archivo(s) con `TODO` (buscar `TODO` en [cap03](cap03/)).
+- Capítulo 4: 1 archivo(s) con `TODO` (buscar `TODO` en [cap04](cap04/)).
 - Comentarios por variable: añadidos en el código que se intervino; el resto conserva los comentarios del libro.
 
 ## Enunciados reescritos
