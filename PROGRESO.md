@@ -49,5 +49,5 @@ Se marca [x] cuando el archivo está terminado, compila y está subido.
 
 ## Otros
 - [x] cap16/problema_16_15_resuelto.c y cap16/problema_16_16_resuelto.c (tipos de 16.14)
-- [ ] cap04/problema_04_04_resuelto.c (orden de la tabla)
+- [x] cap04/problema_04_04_resuelto.c (orden de la tabla)
 - [ ] README simple + NOTAS.md
