@@ -21,13 +21,14 @@ Fuente: PDF del libro (424 páginas). Capítulos 1 y 2 omitidos por indicación 
 | 17 | Tipos abstractos de datos TAD/objetos | 11 | 10 | - | 17.9, 17.11 |
 | 18 | Listas enlazadas | 23 | 14 | - | 18.7, 18.13 |
 | 19 | Pilas y colas | 16 | 10 | - | 19.5, 19.12 |
-| 20 | Árboles | 18 | 13 | - | 20.13, 20.15 |
-| **Total** | | **330** | **179** | **17** | **33** |
+| 20 | Árboles | 19 | 13 | - | 20.13, 20.15 |
+| **Total** | | **331** | **179** | **17** | **33** |
 
 ## No extraíble / numeración irregular
 
 - 14.17 y 14.18 (resueltos): el libro salta de 14.16 a 14.19; no existen en el PDF.
 - 18.10 (propuesto): el libro salta de 18.9 a 18.11; no existe en el PDF.
+- 20.4 (resuelto): el libro repite el número 4 (p. 374 y p. 375); el segundo se guarda como `problema_20_04b_resuelto.c`.
 - Cap. 9 y cap. 14: el título de la sección de resueltos aparece impreso como "Problemas propuestos" (págs. 140 y 231); se tratan como resueltos según el índice del libro.
 - Los resueltos marcados "(web)" remiten la codificación a la página web del libro: se incluye enunciado y análisis, con main vacío y TODO.
 
@@ -105,5 +106,5 @@ Fuente: PDF del libro (424 páginas). Capítulos 1 y 2 omitidos por indicación 
 - Propuestos: 19.1 (p. 366), 19.2 (p. 366), 19.3 (p. 366), 19.4 (p. 366), 19.5 (p. 366), 19.6 (p. 366), 19.7 (p. 366), 19.8 (p. 366), 19.9 (p. 367), 19.10 (p. 367)
 
 ### Capítulo 20: Árboles
-- Resueltos: 20.1 (p. 374), 20.2 (p. 374), 20.3 (p. 374), 20.4 (p. 374), 20.5 (p. 376), 20.6 (p. 377), 20.7 (p. 378), 20.8 (p. 379), 20.9 (p. 380), 20.10 (p. 380), 20.11 (p. 381), 20.12 (p. 381), 20.13 (p. 381), 20.14 (p. 382), 20.15 (p. 383), 20.16 (p. 384), 20.17 (p. 385), 20.18 (p. 386)
+- Resueltos: 20.1 (p. 374), 20.2 (p. 374), 20.3 (p. 374), 20.4 (p. 374), 20.4b (p. 375; segundo 20.4 del libro), 20.5 (p. 376), 20.6 (p. 377), 20.7 (p. 378), 20.8 (p. 379), 20.9 (p. 380), 20.10 (p. 380), 20.11 (p. 381), 20.12 (p. 381), 20.13 (p. 381), 20.14 (p. 382), 20.15 (p. 383), 20.16 (p. 384), 20.17 (p. 385), 20.18 (p. 386)
 - Propuestos: 20.1 (p. 389), 20.2 (p. 389), 20.3 (p. 389), 20.4 (p. 389), 20.5 (p. 389), 20.6 (p. 389), 20.7 (p. 390), 20.8 (p. 390), 20.9 (p. 390), 20.10 (p. 390), 20.11 (p. 390), 20.12 (p. 390), 20.13 (p. 390)

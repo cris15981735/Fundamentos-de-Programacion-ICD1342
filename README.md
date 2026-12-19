@@ -58,11 +58,10 @@ Para compilar todo: `for f in cap*/*.c; do gcc -std=c11 -Wall -Wextra -pedantic 
 | 17 | Tipos abstractos de datos TAD/objetos | 11 | 10 | [cap17](cap17/) | ✅ subido |
 | 18 | Listas enlazadas | 23 | 14 | [cap18](cap18/) | ✅ subido |
 | 19 | Pilas y colas | 16 | 10 | [cap19](cap19/) | ✅ subido |
-| 20 | Árboles | 18 | 13 | cap20 | ⏳ pendiente |
+| 20 | Árboles | 19 | 13 | [cap20](cap20/) | ✅ subido |
 
 ## TODO
 
-- Capítulos por subir: 20.
 - Capítulo 3: 1 archivo(s) con `TODO` (buscar `TODO` en [cap03](cap03/)).
 - Capítulo 4: 1 archivo(s) con `TODO` (buscar `TODO` en [cap04](cap04/)).
 - Capítulo 5: 2 archivo(s) con `TODO` (buscar `TODO` en [cap05](cap05/)).
@@ -79,6 +78,7 @@ Para compilar todo: `for f in cap*/*.c; do gcc -std=c11 -Wall -Wextra -pedantic 
 - Capítulo 17: 2 archivo(s) con `TODO` (buscar `TODO` en [cap17](cap17/)).
 - Capítulo 18: 2 archivo(s) con `TODO` (buscar `TODO` en [cap18](cap18/)).
 - Capítulo 19: 2 archivo(s) con `TODO` (buscar `TODO` en [cap19](cap19/)).
+- Capítulo 20: 2 archivo(s) con `TODO` (buscar `TODO` en [cap20](cap20/)).
 - Comentarios por variable: añadidos en el código que se intervino; el resto conserva los comentarios del libro.
 
 ## Enunciados reescritos
@@ -106,6 +106,7 @@ Ninguno por ahora.
 - `fpos_t` usado como número (`fin / sizeof(...)`) no es C estándar: se sustituye por `long` con `ftell` (CORRECCIÓN).
 - Capítulo 17: las especificaciones de TAD (17.1 a 17.7) no son código C; se transcriben completas en el comentario de cabecera con `main` vacío.
 - `randomize()` y `random(n)` (Borland) se sustituyen por `srand(time(NULL))` y `rand() % n` (CAMBIO).
+- El libro numera dos resueltos del capítulo 20 como 20.4; el segundo se guarda como `problema_20_04b_resuelto.c`.
 
 ## Contribuciones
 
