@@ -19,9 +19,84 @@
  *           Identidad. Pone todas las componentes del vector a uno.
  */
 
-/* TODO: la codificación del libro está en su página web y no se incluye en el PDF (página 143). */
+/*
+ * RECONSTRUIDA: SOLUCIÓN PROPIA, NO ES EL CÓDIGO DEL LIBRO.
+ * El libro remite a su página web para la codificación (página 143). Esta versión se escribió
+ * a partir del enunciado y del análisis del libro.
+ */
+
+#include <stdio.h>
+
+#define max 11 /* longitud máxima del vector (como en el análisis del libro) */
+
+void rellena(int n, float a[max])
+{
+    int i; /* índice */
+    for (i = 0; i < n; i++)
+    {
+        printf("a[%d] = ", i);
+        if (scanf("%f", &a[i]) != 1)
+            a[i] = 0;
+    }
+}
+
+void escribe(int n, float a[max])
+{
+    int i; /* índice */
+    for (i = 0; i < n; i++)
+        printf("%g ", a[i]);
+    printf("\n");
+}
+
+void suma(int n, float a[max], float b[max], float c[max])
+{
+    int i; /* índice */
+    for (i = 0; i < n; i++)
+        c[i] = a[i] + b[i];
+}
+
+void resta(int n, float a[max], float b[max], float c[max])
+{
+    int i; /* índice */
+    for (i = 0; i < n; i++)
+        c[i] = a[i] - b[i];
+}
+
+void cero(int n, float a[max])
+{
+    int i; /* índice */
+    for (i = 0; i < n; i++)
+        a[i] = 0;
+}
+
+void identidad(int n, float a[max])
+{
+    int i; /* índice */
+    for (i = 0; i < n; i++)
+        a[i] = 1;
+}
 
 int main(void)
 {
+    float a[max], b[max], c[max]; /* vectores de trabajo */
+    int n;                        /* dimensión usada */
+    do
+    {
+        printf("Dimensión (1-%d): ", max);
+        if (scanf("%d", &n) != 1)
+            return 1;
+    } while (n < 1 || n > max);
+    printf("Vector a\n");
+    rellena(n, a);
+    identidad(n, b);
+    suma(n, a, b, c);
+    printf("a + unos = ");
+    escribe(n, c);
+    resta(n, a, b, c);
+    printf("a - unos = ");
+    escribe(n, c);
+    cero(n, c);
+    printf("cero     = ");
+    escribe(n, c);
     return 0;
 }

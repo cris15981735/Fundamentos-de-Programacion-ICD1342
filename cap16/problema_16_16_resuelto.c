@@ -10,8 +10,8 @@
 #include <stdlib.h>
 #include <string.h>
 
-/* DEPENDENCIA: los tipos hab e Indice se definen en 16.14 (código en la web del libro).
-   Se declaran con los campos que se usan; los tamaños son supuestos. TODO: confirmar con la web (página 292) */
+/* DEPENDENCIA: tipos hab e Indice de la solución propia del problema 16.14 (el código del libro
+   para 16.14 está en su web; estos tipos no son necesariamente los del libro). */
 typedef struct
 {
     char nombre[40]; /* nombre de la persona */
@@ -23,7 +23,7 @@ typedef struct
 
 typedef struct
 {
-    char clave[40]; /* clave del índice (como en 16.5) */
+    char clave[40]; /* DNI como texto */
     long posicion; /* posición del registro en el archivo */
 } Indice;
 

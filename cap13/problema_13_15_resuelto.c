@@ -20,9 +20,72 @@
  *   entero antes de ser asignado a una variable entera o real.
  */
 
-/* TODO: la codificación del libro está en su página web y no se incluye en el PDF (página 222). */
+/*
+ * RECONSTRUIDA: SOLUCIÓN PROPIA, NO ES EL CÓDIGO DEL LIBRO.
+ * El libro remite a su página web para la codificación (página 222). Esta versión se escribió
+ * a partir del enunciado y del análisis del libro.
+ */
 
-int main(void)
+#include <stdio.h>
+#include <stdlib.h>
+
+/* ruido(): devuelve una malla nueva con 1 donde el punto es ruido y 0 donde no.
+   La malla se guarda como un arreglo de filas*columnas enteros: m[i*col + j]. */
+int *ruido(const int *m, int fil, int col)
 {
+    int *r = calloc((size_t)fil * col, sizeof(int)); /* resultado; el contorno queda en 0 */
+    int i, j, di, dj; /* índices */
+    if (r == NULL)
+        return NULL;
+    for (i = 1; i < fil - 1; i++)
+        for (j = 1; j < col - 1; j++)
+        {
+            double media = 0; /* media de los ocho vecinos */
+            for (di = -1; di <= 1; di++)
+                for (dj = -1; dj <= 1; dj++)
+                    if (di != 0 || dj != 0)
+                        media += m[(i + di) * col + (j + dj)];
+            media /= 8;
+            if (m[i * col + j] - media >= 2 || media - m[i * col + j] >= 2)
+                r[i * col + j] = 1;
+        }
+    return r;
+}
+
+/* Uso: programa filas columnas  (las dimensiones llegan por la línea de órdenes) */
+int main(int argc, char *argv[])
+{
+    int fil, col, i, j; /* dimensiones e índices */
+    int *m, *r; /* malla leída y malla de ruido */
+    if (argc < 3)
+    {
+        printf("Uso: %s filas columnas\n", argv[0]);
+        return 1;
+    }
+    fil = atoi(argv[1]); /* los argumentos son cadenas: se convierten a entero */
+    col = atoi(argv[2]);
+    if (fil <= 0 || col <= 0)
+        return 1;
+    m = malloc((size_t)fil * col * sizeof(int));
+    if (m == NULL)
+        return 1;
+    printf("Introduzca los %d valores de la malla:\n", fil * col);
+    for (i = 0; i < fil * col; i++)
+        if (scanf("%d", &m[i]) != 1)
+            m[i] = 0;
+    r = ruido(m, fil, col);
+    if (r == NULL)
+    {
+        free(m);
+        return 1;
+    }
+    for (i = 0; i < fil; i++)
+    {
+        for (j = 0; j < col; j++)
+            printf("%d ", r[i * col + j]);
+        printf("\n");
+    }
+    free(m);
+    free(r);
     return 0;
 }

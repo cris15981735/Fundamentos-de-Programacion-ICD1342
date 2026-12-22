@@ -37,9 +37,127 @@
 #include <stdlib.h>
 #include <string.h>
 
-/* TODO: la codificación del libro está en su página web y no se incluye en el PDF (página 383). */
+/*
+ * RECONSTRUIDA: SOLUCIÓN PROPIA, NO ES EL CÓDIGO DEL LIBRO.
+ * El libro remite a su página web para la codificación (página 383). Esta versión se escribió
+ * a partir del enunciado y del análisis del libro.
+ */
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <time.h>
+
+/* Declaraciones del árbol binario (problema 20.4) */
+typedef int TipoElemento;
+struct nodo
+{
+    TipoElemento el; /* dato del nodo */
+    struct nodo *hi, *hd; /* CORRECCIÓN: truct -> struct; hijos izquierdo y derecho */
+};
+typedef struct nodo Nodo;
+
+Nodo *CrearNodo(TipoElemento el)
+{
+    Nodo *t = malloc(sizeof(Nodo)); /* nodo nuevo */
+    if (t == NULL)
+        exit(1);
+    t->el = el;
+    t->hi = t->hd = NULL;
+    return t;
+}
+
+/* Pila de árboles (punteros a Nodo) con arreglo */
+#define MAXP 100
+typedef struct
+{
+    Nodo *A[MAXP]; /* punteros guardados */
+    int cima; /* índice de la cima, -1 si vacía */
+} PilaA;
+
+void VaciaP(PilaA *P)
+{
+    P->cima = -1;
+}
+int EsVaciaP(PilaA *P)
+{
+    return P->cima == -1;
+}
+void AnadeP(PilaA *P, Nodo *a)
+{
+    if (P->cima < MAXP - 1)
+        P->A[++P->cima] = a;
+}
+Nodo *SacaP(PilaA *P)
+{
+    return P->A[P->cima--];
+}
+
+/* InordenNoRecursivo(): baja por los hijos izquierdos apilándolos; al sacar uno se escribe
+   su raíz y se sigue con su hijo derecho. */
+void InordenNoRecursivo(Nodo *a)
+{
+    PilaA P; /* pila de árboles no escritos */
+    VaciaP(&P);
+    do
+    {
+        while (a != NULL)
+        {
+            AnadeP(&P, a);
+            a = a->hi;
+        }
+        if (!EsVaciaP(&P))
+        {
+            a = SacaP(&P);
+            printf("%d ", a->el);
+            a = a->hd;
+        }
+    } while (!EsVaciaP(&P) || a != NULL);
+    printf("\n");
+}
+
+/* PreordenNoRecursivo(): escribe la raíz al bajar por los hijos izquierdos; al sacar un nodo
+   (raíz e hijo izquierdo ya escritos) se sigue con su hijo derecho. */
+void PreordenNoRecursivo(Nodo *a)
+{
+    PilaA P; /* pila de árboles escritos */
+    VaciaP(&P);
+    do
+    {
+        while (a != NULL)
+        {
+            printf("%d ", a->el);
+            AnadeP(&P, a);
+            a = a->hi;
+        }
+        if (!EsVaciaP(&P))
+            a = SacaP(&P)->hd;
+    } while (!EsVaciaP(&P) || a != NULL);
+    printf("\n");
+}
 
 int main(void)
 {
+    /* árbol de prueba:      8
+                           /   \
+                          3     10
+                         / \      \
+                        1   6      14      */
+    Nodo *a = CrearNodo(8); /* raíz */
+    a->hi = CrearNodo(3);
+    a->hd = CrearNodo(10);
+    a->hi->hi = CrearNodo(1);
+    a->hi->hd = CrearNodo(6);
+    a->hd->hd = CrearNodo(14);
+    printf("Inorden:  ");
+    InordenNoRecursivo(a); /* esperado: 1 3 6 8 10 14 */
+    printf("Preorden: ");
+    PreordenNoRecursivo(a); /* esperado: 8 3 1 6 10 14 */
+    free(a->hi->hi);
+    free(a->hi->hd);
+    free(a->hd->hd);
+    free(a->hi);
+    free(a->hd);
+    free(a);
     return 0;
 }

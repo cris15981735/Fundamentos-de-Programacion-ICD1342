@@ -21,9 +21,79 @@
  *       to almacenado en el vector que se repite más de n/2 veces).
  */
 
-/* TODO: la codificación del libro está en su página web y no se incluye en el PDF (página 144). */
+/*
+ * RECONSTRUIDA: SOLUCIÓN PROPIA, NO ES EL CÓDIGO DEL LIBRO.
+ * El libro remite a su página web para la codificación (página 144). Esta versión se escribió
+ * a partir del enunciado y del análisis del libro.
+ */
+
+#include <stdio.h>
+
+#define max 11 /* longitud máxima, como en el ejercicio 9.8 */
+
+void asigna(int n, float a[max], float b[max])
+{
+    int i; /* índice */
+    for (i = 0; i < n; i++)
+        b[i] = a[i];
+}
+
+void mayormenor(int n, float a[max])
+{
+    int i, pmay = 0, pmen = 0; /* i: índice; pmay, pmen: posiciones del mayor y menor */
+    for (i = 1; i < n; i++)
+    {
+        if (a[i] > a[pmay])
+            pmay = i;
+        if (a[i] < a[pmen])
+            pmen = i;
+    }
+    printf("mayor %g en la posición %d, menor %g en la posición %d\n", a[pmay], pmay, a[pmen], pmen);
+}
+
+/* simetrico(): a[i] == a[n-1-i] para todo i */
+int simetrico(int n, float a[max])
+{
+    int i; /* índice */
+    for (i = 0; i < n / 2; i++)
+        if (a[i] != a[n - 1 - i])
+            return 0;
+    return 1;
+}
+
+/* antisimetrico(): a[i] == -a[n-1-i] para todo i (el central debe ser 0) */
+int antisimetrico(int n, float a[max])
+{
+    int i; /* índice */
+    for (i = 0; i <= n / 2 && i < n; i++)
+        if (a[i] != -a[n - 1 - i])
+            return 0;
+    return 1;
+}
+
+/* mayoritario(): algún elemento aparece más de n/2 veces */
+int mayoritario(int n, float a[max])
+{
+    int i, j, cont; /* i, j: índices; cont: apariciones de a[i] */
+    for (i = 0; i < n; i++)
+    {
+        cont = 0;
+        for (j = 0; j < n; j++)
+            if (a[j] == a[i])
+                cont++;
+        if (cont > n / 2)
+            return 1;
+    }
+    return 0;
+}
 
 int main(void)
 {
+    float a[max] = {1, 2, 3, 2, 1}, b[max], c[max] = {-2, 1, 0, -1, 2}, d[max] = {4, 4, 1, 4, 2}; /* datos de prueba */
+    int n = 5;                                                                                       /* dimensión */
+    asigna(n, a, b);
+    mayormenor(n, b);
+    printf("a simétrico: %d  c antisimétrico: %d  d mayoritario: %d  a mayoritario: %d\n",
+           simetrico(n, a), antisimetrico(n, c), mayoritario(n, d), mayoritario(n, a));
     return 0;
 }
