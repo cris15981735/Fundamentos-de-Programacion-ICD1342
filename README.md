@@ -6,6 +6,8 @@ Problemas **resueltos** y **propuestos** del libro *C: Algoritmos, programación
 
 Cada problema es un archivo `.c` que compila solo, en C estándar (C11).
 
+¿Te sirvió? Deja una estrella con el botón **Star**, arriba en esta página: ayuda a que otros estudiantes lo encuentren.
+
 ## Cómo usarlo
 
 1. Busca el capítulo en la tabla de abajo y entra a su carpeta.
